@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Cascadia Core</title>
+  <meta name="description" content="Learn about Cascadia Core, a community-built, solar-powered MeshCore network across the Pacific Northwest." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Cascadia<span>Core</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="about.html">About</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="hardware.html">Devices</a></li>
+          <li><a href="map.html">Map &amp; Network</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Formerly CascadiaMesh · Built for the PNW</span>
+        <h1>About Cascadia Core</h1>
+        <p>
+          Cascadia Core is a grassroots radio network powered primarily by solar MeshCore nodes
+          spanning the coastal Pacific Northwest, including British Columbia, Western Washington,
+          and Western Oregon. Think of it as a region-wide texting system where anyone can chat
+          in public channels or send private encrypted messages.
+        </p>
+        <p>
+          As the first large-scale MeshCore network in North America, Cascadia Core continues to
+          lead in both geographic reach and daily activity. Even better, it runs completely free
+          of commercial infrastructure: no grid power, no cell towers, and no internet connection
+          required. When everything else goes dark, the mesh keeps moving.
+        </p>
+
+        <div class="video-card">
+          <video controls preload="metadata" playsinline>
+            <source src="assets/km7dkx-tree-install.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-layout">
+        <aside class="card toc-card">
+          <h3>On This Page</h3>
+          <ul class="toc-list">
+            <li><a href="#mission">Our Mission</a></li>
+            <li><a href="#why-build">Why Build a Mesh?</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#eli5">Explain It Like I'm 5</a></li>
+            <li><a href="#capabilities">What Can It Do?</a></li>
+            <li><a href="#use-cases">Real-World Use Cases</a></li>
+            <li><a href="#get-started">How Do I Get Started?</a></li>
+            <li><a href="#why-meshcore">Why MeshCore?</a></li>
+          </ul>
+        </aside>
+
+        <div class="about-content">
+          <article id="mission" class="about-block">
+            <h2>Our Mission</h2>
+            <p>
+              We bring together neighbors, builders, and radio enthusiasts from all walks of life
+              to collaborate on a dependable, self-sustaining MeshCore communications network across
+              the Pacific Northwest. Our long-term footprint stretches from British Columbia through
+              Washington and Oregon and down into Northern California.
+            </p>
+          </article>
+
+          <article id="why-build" class="about-block">
+            <h2>Why Build a Mesh at All?</h2>
+            <p>
+              Ask ten people in the Cascadia Core community why they joined and you will get ten
+              different answers: storm and earthquake readiness, private organizing, off-grid solar
+              projects, radio experimentation, coding, weather and air-quality telemetry, festival
+              comms where cell service dies, backup messaging for family, coverage mapping, or
+              simply digging into LoRa technology for a practical real-world purpose.
+            </p>
+            <p>
+              Emergency responders rely on dedicated radio systems during major incidents, while
+              everyday residents rarely have an equivalent fallback. Mesh networking flips that
+              around. The hardware is affordable, requires no operating license, needs no central
+              towers, and relays traffic automatically. One well-placed repeater acts like a seed,
+              often inspiring nearby operators to put up additional nodes that fill in valleys and
+              neighborhoods until an entire region is linked.
+            </p>
+          </article>
+
+          <article id="how-it-works" class="about-block">
+            <h2>How Does It Work?</h2>
+            <p>
+              Solar-powered MeshCore repeaters sit on ridges, rooftops, and tall trees across the
+              coastal Pacific Northwest. Using open-source routing software, these radios talk over
+              the unlicensed 900 MHz ISM band via LoRa (Long Range) modulation.
+            </p>
+            <p>
+              Most users join with a small companion radio paired to their phone over Bluetooth, or
+              with a dedicated standalone handheld. When you hit send, your message jumps from your
+              companion node to a nearby repeater, which passes it along to other repeaters and
+              companions within range. While PNW terrain can be tricky, elevation works in our
+              favor: tall evergreens make great local relay points, and mountain sites can bridge
+              120 to 160 km (80 to 100 miles) or more in a single shot.
+            </p>
+          </article>
+
+          <article id="eli5" class="about-block">
+            <h2>Explain It Like I'm 5</h2>
+            <p>
+              Picture passing a note across a classroom. You write your message, make three copies,
+              and hand them to three classmates near you. Each of them copies it three more times
+              and passes it along to three more people, and so on.
+            </p>
+            <p>
+              If a gust of wind blows a few slips away, the message still makes it across the room
+              as long as a few people keep passing it forward. That is how public, unencrypted
+              messages travel on the mesh.
+            </p>
+            <p>
+              Now imagine you want only one friend, or a small team, to read what you wrote. You
+              write it in a secret code before handing it off. Everyone else can still help pass
+              the note along, but only someone with the matching decoder key can read it. That is
+              how encrypted messaging works on Cascadia Core, using digital radio waves instead of
+              paper so it keeps working over mountains, valleys, and cities even when the power and
+              internet are out.
+            </p>
+          </article>
+
+          <article id="capabilities" class="about-block">
+            <h2>What Can It Do?</h2>
+            <p>
+              Think of the network as a cross between a regional group chat and a lightweight,
+              decentralized messaging app, running completely over radio waves. You can choose the
+              channel type that fits your privacy and audience:
+            </p>
+            <div class="grid-2 capability-grid">
+              <div class="card">
+                <h3>The Public Channel</h3>
+                <p>
+                  Send open, unencrypted broadcasts that anyone listening on the mesh can read,
+                  similar to a town square notice board.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Hashtag Channels</h3>
+                <p>
+                  Join topic- or neighborhood-specific public rooms by adding a hashtag channel
+                  name in your app or standalone radio.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Private Channels</h3>
+                <p>
+                  Create an encrypted group chat for your team or circle by sharing a channel name
+                  and key, or scanning a QR code in person.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Direct Messages</h3>
+                <p>
+                  Trade private, encrypted 1-on-1 texts after exchanging adverts or scanning each
+                  other's QR codes face to face.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Location (Optional)</h3>
+                <p>
+                  Opt in to sharing your position so friends and contacts can view your node on the
+                  in-app map.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Telemetry &amp; Sensors</h3>
+                <p>
+                  Monitor battery voltage and signal strength for solar sites, or attach optional
+                  environmental sensors for temperature, humidity, pressure, and air quality.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article id="use-cases" class="about-block">
+            <h2>What Are Its Use Cases?</h2>
+            <div class="grid-3">
+              <div class="card">
+                <h3>Everyday Community</h3>
+                <p>
+                  Keep the network active by sharing local events, swapping tips, asking for food
+                  recommendations, or organizing mutual aid. Operators run local hashtags like
+                  #seattle, #pdx, #olympia, #capitolhill, #columbiacity, #eastside, #westseattle,
+                  and #snoco, plus interest channels like #cats, #dogs, #seahawks, #hamradio,
+                  #protest, #metalmusic, and #raves. Regular daily use builds muscle memory before
+                  an emergency ever happens.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Disasters &amp; Outages</h3>
+                <p>
+                  When windstorms, earthquakes, or grid failures knock out cell and broadband
+                  networks, off-grid radio keeps people talking. Coordinate supplies, post open
+                  shelter or warming center info, or run private encrypted check-ins with Search
+                  and Rescue and mutual aid teams. The mesh has already proven itself during
+                  crowded events when cell towers bog down, including the Seahawks Super Bowl
+                  victory parade.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Decentralized &amp; Open</h3>
+                <p>
+                  There is no central server, no single tower to fail, and no license or permission
+                  needed to participate. Built on open-source software and solar-powered nodes,
+                  Cascadia Core is designed to stay resilient and inspire more community-owned
+                  infrastructure projects.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article id="get-started" class="about-block">
+            <h2>How Do I Get Started?</h2>
+            <p>
+              We put together a straightforward setup guide to get you on the air in three easy
+              steps. If you run into questions or want help dialing in your node, jump into our
+              Discord community.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="getting-started.html">Go to Getting Started</a>
+              <a class="btn btn-secondary" href="hardware.html">Browse Companion Devices</a>
+            </div>
+          </article>
+
+          <article id="why-meshcore" class="about-block">
+            <h2>Why MeshCore?</h2>
+            <p>
+              Cascadia Core standardizes on MeshCore because it delivers dependable, stable text
+              routing across long distances and rugged Pacific Northwest terrain. Because it stays
+              focused on efficient messaging, repeater nodes draw less power, which makes compact,
+              more affordable solar installations realistic across the region.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Cascadia Core &copy; <span id="copyright-year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
