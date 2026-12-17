@@ -11,14 +11,20 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html">Cascadia<span>Core</span></a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="getting-started.html">Getting Started</a></li>
-          <li><a href="hardware.html">Devices</a></li>
-          <li><a class="active" href="map.html">Map &amp; Network</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="hardware.html">Devices</a></li>
+            <li><a class="active" href="map.html">Map &amp; Network</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
+          Light Mode
+        </button>
+      </div>
     </div>
   </header>
 
@@ -62,6 +68,28 @@
 
   <script>
     document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      root.setAttribute("data-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      if (isLight) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
   </script>
 </body>
 </html>
