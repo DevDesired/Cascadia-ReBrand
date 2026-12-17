@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started - Cascadia Core</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Cascadia<span>Core</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="getting-started.html">Getting Started</a></li>
+          <li><a href="hardware.html">Devices</a></li>
+          <li><a href="map.html">Map &amp; Network</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Onboarding Guide</span>
+        <h1>Getting on Cascadia Core</h1>
+        <p>
+          Follow these core steps to flash MeshCore firmware, pair a companion node, and start
+          testing range and routing with nearby nodes.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Setup Workflow</h2>
+        <ol class="step-list">
+          <li>
+            <strong>Pick your role and hardware:</strong> Choose a companion node to carry or pair
+            with your phone, or a dedicated repeater node for a fixed elevated site.
+          </li>
+          <li>
+            <strong>Flash MeshCore firmware:</strong> Connect the board via USB and flash the
+            current MeshCore firmware build for your exact hardware target.
+          </li>
+          <li>
+            <strong>Configure regional settings:</strong> Set your regional radio preset/frequency
+            and clean node name before transmitting on the regional mesh.
+          </li>
+          <li>
+            <strong>Verify neighbors and hops:</strong> Check local node discovery and coverage on
+            the map, then coordinate repeater placement with regional operators.
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Cascadia Core &copy; <span id="copyright-year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

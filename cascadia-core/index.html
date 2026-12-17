@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cascadia Core - Regional MeshCore Network</title>
+  <meta name="description" content="Cascadia Core is the rebrand of CascadiaMesh, a community-built MeshCore network across British Columbia, Washington, Oregon, and North Idaho." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cascadia Core - Regional MeshCore Network" />
+  <meta property="og:description" content="Off-grid, decentralized MeshCore text communications across the Pacific Northwest." />
+  <meta property="og:image" content="assets/banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/banner.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Cascadia<span>Core</span></a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="hardware.html">Devices</a></li>
+          <li><a href="map.html">Map &amp; Network</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Formerly CascadiaMesh · Powered by MeshCore</span>
+        <h1>Off-Grid MeshCore Messaging Across Cascadia</h1>
+        <p>
+          Cascadia Core is a community-operated MeshCore network spanning British Columbia,
+          Washington State, Oregon, and North Idaho, built for resilient, off-internet and
+          off-cellular text messaging.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="getting-started.html">Get on the Mesh</a>
+          <a class="btn btn-secondary" href="hardware.html">Browse Hardware</a>
+          <a class="btn btn-secondary" href="map.html">View Coverage Map</a>
+        </div>
+        <div class="callout">
+          <strong>Rebrand Note:</strong> CascadiaMesh is now <strong>Cascadia Core</strong> as we
+          rebuild our site and documentation for our new domain and GitHub workflow.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Why MeshCore in Cascadia</h2>
+        <p class="section-intro">
+          Designed around practical regional routing, companion devices, and community-hosted
+          repeaters across mountain passes, valleys, and coastal corridors.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Independent of Cell &amp; ISP</h3>
+            <p>
+              Keep local and regional messaging moving even when cellular towers or broadband links
+              go down.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Regional Footprint</h3>
+            <p>
+              Connecting active nodes and repeaters across BC, Western and Eastern Washington,
+              Oregon, and neighboring corridors.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Community Repeater Sites</h3>
+            <p>
+              Maintained by local operators placing high-elevation and well-sited repeaters to
+              bridge coverage gaps.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Cascadia Core &copy; <span id="copyright-year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
