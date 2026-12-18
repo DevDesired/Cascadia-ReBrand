@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Getting Started - Evergreen Mesh</title>
+  <meta name="description" content="Step-by-step guide to getting on Evergreen Mesh with MeshCore: node types, required gear, flashing firmware, radio presets, and repeater setup." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -33,35 +34,196 @@
     <section class="hero">
       <div class="container">
         <span class="eyebrow">Onboarding Guide</span>
-        <h1>Getting on Evergreen Mesh</h1>
+        <h1>Getting Started with MeshCore</h1>
         <p>
-          Follow these core steps to flash MeshCore firmware, pair a companion node, and start
-          testing range and routing with nearby nodes.
+          MeshCore is an open-source (MIT license) mesh networking system for off-grid text
+          messaging over LoRa radio. It works without internet, cell service, or a central server.
+          Messages hop from node to node by radio on the 915 MHz band in North America.
         </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://flasher.meshcore.io" target="_blank" rel="noopener noreferrer">Open Web Flasher</a>
+          <a class="btn btn-secondary" href="hardware.html">Browse Starter Devices</a>
+          <a class="btn btn-secondary" href="https://app.meshcore.nz" target="_blank" rel="noopener noreferrer">MeshCore Web App</a>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2>Setup Workflow</h2>
+        <h2>Node Types</h2>
+        <p class="section-intro">
+          MeshCore uses three distinct node roles depending on how you want to participate on the
+          network.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Companion</h3>
+            <p>
+              Your personal node. It pairs with a phone or computer app and does not repeat other
+              people's messages. Most people start here.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Repeater</h3>
+            <p>
+              Relays messages to extend the network's range. It forwards packets toward their
+              destination rather than rebroadcasting everything it hears. Repeaters work best
+              placed high up, and they do not need a phone.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Room Server</h3>
+            <p>
+              A simple message board server that stores messages, so people who were offline
+              receive what they missed when they log in.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What You Need</h2>
+        <p class="section-intro">
+          Gather these four essentials before flashing your first device.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>1. A Supported 915 MHz LoRa Device</h3>
+            <p>
+              In the US, buy the <strong>915 MHz</strong> version. Examples from the MeshCore FAQ
+              include the Heltec V3, RAK4631, LilyGo T-Deck, Heltec T114, Seeed T1000-E, Station
+              G2, and Xiao S3 WIO. Check the current supported list at
+              <a href="https://flasher.meshcore.io" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">flasher.meshcore.io</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. A Data-Capable USB Cable</h3>
+            <p>
+              Charge-only cables are one of the most common causes of flashing issues. Make sure
+              your USB cable supports data transfer.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. A Computer with Chrome or Edge</h3>
+            <p>
+              The MeshCore web flasher uses Web Serial to talk to your device over USB. Chrome and
+              Edge are supported; <strong>Safari is not supported</strong>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>4. A Phone with the MeshCore App</h3>
+            <p>
+              Download the official MeshCore app on Android or iOS. The Meshtastic app will not
+              work with MeshCore.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Setup Steps</h2>
+        <p class="section-intro">
+          Follow these seven steps to flash your companion node, configure the correct PNW radio
+          preset, and send your first test message.
+        </p>
         <ol class="step-list">
           <li>
-            <strong>Pick your role and hardware:</strong> Choose a companion node to carry or pair
-            with your phone, or a dedicated repeater node for a fixed elevated site.
+            <strong>Attach the antenna before powering on:</strong> Transmitting without an
+            antenna connected can permanently damage the radio hardware.
           </li>
           <li>
-            <strong>Flash MeshCore firmware:</strong> Connect the board via USB and flash the
-            current MeshCore firmware build for your exact hardware target.
+            <strong>Flash the firmware:</strong> Open
+            <a href="https://flasher.meshcore.io" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">flasher.meshcore.io</a>
+            in Chrome or Edge, connect your device by USB, choose your exact board, select the
+            <strong>Companion (Bluetooth)</strong> role, and flash. If the board previously ran
+            Meshtastic, use the flasher's erase option on the first install. Note that erasing
+            wipes the device's settings, contacts, and identity.
           </li>
           <li>
-            <strong>Configure regional settings:</strong> Set your regional radio preset/frequency
-            and clean node name before transmitting on the regional mesh.
+            <strong>Install the MeshCore app:</strong> Get the app on Android or iOS. Desktop
+            versions are also available for Windows and Mac, along with the web app at
+            <a href="https://app.meshcore.nz" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">app.meshcore.nz</a>.
           </li>
           <li>
-            <strong>Verify neighbors and hops:</strong> Check local node discovery and coverage on
-            the map, then coordinate repeater placement with regional operators.
+            <strong>Pair over Bluetooth:</strong> The default pairing code is
+            <code>123456</code> (or the PIN displayed on your device's screen, if it has one).
+          </li>
+          <li>
+            <strong>Set your radio preset:</strong> In the app, choose the
+            <strong>USA/Canada (Recommended)</strong> preset:
+            <code>910.525 MHz</code>, <code>62.5 kHz</code> bandwidth, spreading factor
+            <code>7</code>, coding rate <code>5</code>.
+          </li>
+          <li>
+            <strong>Set your node name and send an advert:</strong> Other nodes appear in your
+            contacts after you hear their adverts, and yours appears on theirs after they hear
+            yours.
+          </li>
+          <li>
+            <strong>Join a channel and send a test message:</strong> Channel messages do not give
+            delivery receipts, but the app shows how many repeats it heard. Direct messages show
+            <strong>Delivered</strong> once the other node confirms.
           </li>
         </ol>
+
+        <div class="callout">
+          <strong>Important Radio Preset Note:</strong> Nodes can only hear each other when
+          frequency, bandwidth, and spreading factor all match. These recommended USA/Canada values
+          were updated in late 2025, and devices on older settings cannot talk to devices on the
+          new ones. If you cannot see any nearby nodes, check your radio settings first.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Adding a Repeater</h2>
+        <div class="card">
+          <p>
+            To extend coverage, flash a second device with <strong>Repeater</strong> firmware.
+            Connect it over USB and open its console in the web flasher (or use
+            <a href="https://config.meshcore.io" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">config.meshcore.io</a>)
+            to set your region's frequency and, optionally, its location.
+          </p>
+          <p style="margin-top: 0.75rem;">
+            <strong>Security Reminder:</strong> Always change the default admin and guest
+            passwords before putting a repeater or room server into service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Official MeshCore Links</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Website &amp; Docs</h3>
+            <p>
+              Explore the project overview, FAQs, and official documentation directly from the
+              MeshCore maintainers.
+            </p>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <a class="btn btn-secondary" href="https://meshcore.io" target="_blank" rel="noopener noreferrer">meshcore.io</a>
+              <a class="btn btn-secondary" href="https://docs.meshcore.io" target="_blank" rel="noopener noreferrer">docs.meshcore.io</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Flasher &amp; Source Code</h3>
+            <p>
+              Flash firmware straight from your browser or inspect the open-source codebase on
+              GitHub.
+            </p>
+            <div class="btn-row" style="margin-top: 1rem;">
+              <a class="btn btn-secondary" href="https://flasher.meshcore.io" target="_blank" rel="noopener noreferrer">flasher.meshcore.io</a>
+              <a class="btn btn-secondary" href="https://github.com/meshcore-dev/MeshCore" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
