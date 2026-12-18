@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host a Node - Cascadia Core</title>
+  <meta name="description" content="Information for property owners and site hosts interested in placing a solar MeshCore repeater or node on their roof, mast, or property to grow Cascadia Core." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Cascadia<span>Core</span></a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="hardware.html">Devices</a></li>
+            <li><a class="active" href="host-a-node.html">Host a Node</a></li>
+            <li><a href="map.html">Map &amp; Network</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
+          Light Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Site Hosting Overview</span>
+        <h1>Host a Cascadia Core Node</h1>
+        <p>
+          Local volunteers are always looking for clear, sunny spots with a good view of the
+          horizon to put up solar-powered repeater nodes. If you own or manage a building, shop,
+          acreage, or ridge property across the Pacific Northwest and want to help expand our
+          free, open-source text messaging network, here is how hosting works.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
+            <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
+            Coordinate on Discord
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What Hosting Looks Like</h2>
+        <p class="section-intro">
+          Straightforward details on the hardware, power, coverage, and day-to-day logistics of
+          giving a volunteer-run repeater node a home.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>The Gear &amp; Mounting</h3>
+            <p>
+              A typical repeater node is a small, sealed weatherproof box holding a radio board and
+              rechargeable battery, paired with a compact solar panel and a slim antenna. The whole
+              setup weighs under two pounds and takes up roughly the footprint of a home router.
+            </p>
+            <p>
+              Nothing passes through walls or roofs, and no cables run indoors. Nodes are clamped
+              to an existing pole, railing, or mast with U-bolts, heavy-duty magnets, or
+              outdoor-rated zip ties. No drilling or screws are used unless you approve it first.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Power &amp; Safety</h3>
+            <p>
+              Hosted repeaters are 100% self-contained and solar-powered. They never plug into your
+              outlets, tie into building wiring, or add anything to your utility bill. Keeping the
+              node completely isolated from indoor electrical systems also avoids adding lightning
+              or electrical risk to your structure.
+            </p>
+            <p>
+              Setups this small generally do not require municipal permits, and because they are
+              removable without leaving marks, they fit easily within most lease or HOA guidelines.
+              If you rent or share the property, getting written sign-off from the owner or manager
+              first is always recommended.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Coverage &amp; Interference</h3>
+            <p>
+              By bouncing short, low-bandwidth text messages between compatible radios, each hosted
+              node fills dead zones across British Columbia, Washington, and Oregon for everyday
+              local chat, trail check-ins, and backup comms when cell or internet service goes down.
+              A standard yard or rooftop site reaches 2 to 10 miles depending on line of sight, with
+              elevated sites reaching much farther.
+            </p>
+            <p>
+              Nodes run in the unlicensed 902 to 928 MHz band at a fraction of a watt, well away
+              from Wi-Fi, cellular, and broadcast TV frequencies. Hardware meets FCC and Industry
+              Canada rules, and operators can share specs if you want to review them beforehand.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Access &amp; Removal</h3>
+            <p>
+              Repeaters are built to run hands-free through PNW weather. An operator may ask to
+              check in once or twice a year to inspect seals, wipe off the solar panel, or update
+              software, with access times agreed on in advance.
+            </p>
+            <p>
+              There is no contract and no long-term commitment. If your plans change or you want
+              the space back, reach out and we will coordinate a clean takedown that leaves no marks
+              or leftover hardware behind.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>How installs are coordinated:</strong> All install arrangements are handled
+          directly between the community member requesting a spot for their repeater and you as
+          the property owner. Cascadia Core simply provides a place for communication to take
+          place and for everyone to share ideas.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Cascadia Core &copy; <span id="copyright-year"></span></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      root.setAttribute("data-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      if (isLight) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>
