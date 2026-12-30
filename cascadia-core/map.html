@@ -35,9 +35,52 @@
         <span class="eyebrow">Coverage &amp; Neighbor Meshes</span>
         <h1>Regional Coverage &amp; Connected Meshes</h1>
         <p>
-          Use this page for your live map embed/links, regional sub-areas, and links to neighboring
-          mesh communities.
+          Our interactive live coverage map, telemetry viewer, and regional node directory are
+          currently being dialed in. Check back soon as we bring our Pacific Northwest 915 MHz
+          network view online.
         </p>
+
+        <!-- Fancy Coming Soon Map Banner -->
+        <div class="map-coming-soon" role="region" aria-label="Interactive Mesh Map Coming Soon">
+          <div class="map-grid-bg" aria-hidden="true"></div>
+          <div class="map-radar-ring ring-1" aria-hidden="true"></div>
+          <div class="map-radar-ring ring-2" aria-hidden="true"></div>
+          <div class="map-radar-ring ring-3" aria-hidden="true"></div>
+          <div class="map-radar-sweep" aria-hidden="true"></div>
+
+          <!-- Decorative Mesh Nodes & Links -->
+          <svg class="map-mesh-lines" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <line x1="150" y1="110" x2="400" y2="200" />
+            <line x1="400" y1="200" x2="640" y2="120" />
+            <line x1="400" y1="200" x2="620" y2="295" />
+            <line x1="400" y1="200" x2="210" y2="300" />
+            <line x1="150" y1="110" x2="210" y2="300" />
+            <line x1="640" y1="120" x2="620" y2="295" />
+          </svg>
+          <span class="mesh-dot dot-1" aria-hidden="true"></span>
+          <span class="mesh-dot dot-2" aria-hidden="true"></span>
+          <span class="mesh-dot dot-3" aria-hidden="true"></span>
+          <span class="mesh-dot dot-4" aria-hidden="true"></span>
+          <span class="mesh-dot dot-center" aria-hidden="true"></span>
+
+          <!-- Center Foreground Content -->
+          <div class="map-coming-content">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>Live Map &amp; Telemetry</span>
+            </div>
+            <h2>Coming Soon</h2>
+            <p>
+              We are finalizing our live MeshCore coverage map, repeater analyzer, and regional
+              link overlays. Want to help grow the footprint before launch?
+            </p>
+            <div class="btn-row map-cta-row">
+              <a class="btn btn-primary" href="host-a-node.html">Host a Node</a>
+              <a class="btn btn-secondary" href="getting-started.html">Getting Started</a>
+              <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">Join Discord</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -46,15 +89,15 @@
         <article class="card">
           <h3>Live Coverage &amp; Telemetry</h3>
           <p>
-            Drop your map link or embedded viewer here once your new domain and map/analyzer
-            endpoints are finalized.
+            Once finalized, this page will embed our interactive map and analyzer endpoints so you
+            can inspect active repeaters, signal paths, and regional 900 MHz LoRa coverage in real time.
           </p>
         </article>
         <article class="card">
           <h3>Adjacent &amp; Other Meshes</h3>
           <p>
-            Link out to neighboring regional groups and local sub-networks as folks travel or link
-            across borders.
+            We will also list neighboring Pacific Northwest mesh communities and local sub-networks
+            here to help operators stay connected while traveling or linking across areas.
           </p>
         </article>
       </div>
@@ -64,6 +107,7 @@
   <footer class="site-footer">
     <div class="container footer-wrap">
       <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
+      <span>Questions? <a href="mailto:km7dkx@gmail.com" style="color: var(--accent); text-decoration: none;">km7dkx@gmail.com</a></span>
     </div>
   </footer>
 

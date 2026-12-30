@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Flasher - Evergreen Mesh</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">Evergreen<span>Mesh</span></a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="hardware.html">Devices</a></li>
+            <li><a href="host-a-node.html">Host a Node</a></li>
+            <li><a href="map.html">Map &amp; Network</a></li>
+            <li><a class="active" href="flasher.html">Flasher</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
+          Light Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Firmware &amp; Provisioning</span>
+        <h1>MeshAmerica Web Flasher</h1>
+        <p>
+          Flash your compatible LoRa hardware directly from your browser using MeshAmerica's
+          web-based flashing tool. Use a Chromium-based browser (Chrome, Edge, or Brave) with a
+          data-capable USB cable.
+        </p>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://apps.meshamerica.com/" target="_blank" rel="noopener noreferrer">
+            Open in New Tab
+          </a>
+          <a class="btn btn-secondary" href="getting-started.html">
+            Getting Started Guide
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="embed-card">
+          <div class="embed-toolbar">
+            <div class="embed-status">
+              <span class="status-dot"></span>
+              <span class="mono">apps.meshamerica.com</span>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://apps.meshamerica.com/" target="_blank" rel="noopener noreferrer">
+              Pop Out ↗
+            </a>
+          </div>
+
+          <iframe
+            class="embed-frame"
+            src="https://apps.meshamerica.com/"
+            title="MeshAmerica Web Flasher"
+            allow="serial; usb; bluetooth; clipboard-write; fullscreen"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="callout">
+          <strong>Blank screen or USB permission blocked?</strong> Some browsers restrict Web Serial
+          device flashing inside embedded frames, or the remote host may block iframe embedding.
+          Click <strong>Open in New Tab</strong> above to run the flasher directly.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <article class="card">
+          <h3>1. Use a Data Cable</h3>
+          <p>
+            Many USB cables are charge-only. Make sure you connect your node with a USB cable that
+            supports data transfer so your computer detects the serial port.
+          </p>
+        </article>
+        <article class="card">
+          <h3>2. Chromium Browser</h3>
+          <p>
+            Web Serial flashing works best in Google Chrome, Microsoft Edge, or Brave on desktop.
+            Safari and Firefox do not support Web Serial natively.
+          </p>
+        </article>
+        <article class="card">
+          <h3>3. Close Other Tools</h3>
+          <p>
+            Before flashing, close any serial monitors, terminal apps, or companion web pages that
+            might already be holding the COM/serial port open.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
+      <span>Questions? <a href="mailto:km7dkx@gmail.com" style="color: var(--accent); text-decoration: none;">km7dkx@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      root.setAttribute("data-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      if (isLight) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>
