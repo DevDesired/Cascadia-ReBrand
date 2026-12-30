@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Map &amp; Network - Evergreen Mesh</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="site-header">
@@ -20,6 +20,7 @@
             <li><a href="hardware.html">Devices</a></li>
             <li><a href="host-a-node.html">Host a Node</a></li>
             <li><a class="active" href="map.html">Map &amp; Network</a></li>
+            <li><a href="flasher.html">Flasher</a></li>
           </ul>
         </nav>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
@@ -40,7 +41,6 @@
           network view online.
         </p>
 
-        <!-- Fancy Coming Soon Map Banner -->
         <div class="map-coming-soon" role="region" aria-label="Interactive Mesh Map Coming Soon">
           <div class="map-grid-bg" aria-hidden="true"></div>
           <div class="map-radar-ring ring-1" aria-hidden="true"></div>
@@ -48,7 +48,6 @@
           <div class="map-radar-ring ring-3" aria-hidden="true"></div>
           <div class="map-radar-sweep" aria-hidden="true"></div>
 
-          <!-- Decorative Mesh Nodes & Links -->
           <svg class="map-mesh-lines" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <line x1="150" y1="110" x2="400" y2="200" />
             <line x1="400" y1="200" x2="640" y2="120" />
@@ -63,7 +62,6 @@
           <span class="mesh-dot dot-4" aria-hidden="true"></span>
           <span class="mesh-dot dot-center" aria-hidden="true"></span>
 
-          <!-- Center Foreground Content -->
           <div class="map-coming-content">
             <div class="status-pill">
               <span class="status-dot"></span>
@@ -90,7 +88,7 @@
           <h3>Live Coverage &amp; Telemetry</h3>
           <p>
             Once finalized, this page will embed our interactive map and analyzer endpoints so you
-            can inspect active repeaters, signal paths, and regional 900 MHz LoRa coverage in real time.
+            can inspect active repeaters, signal paths, and regional 915 MHz LoRa coverage in real time.
           </p>
         </article>
         <article class="card">
