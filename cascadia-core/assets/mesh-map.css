@@ -41,8 +41,24 @@
   color: var(--text);
   border: 1px solid var(--border);
 }
-#mesh-map .leaflet-popup-content strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
-#mesh-map .leaflet-popup-content span { display: block; color: var(--muted); }
+#mesh-map .leaflet-popup-content { margin: 0.9rem 1rem; font-size: 0.875rem; line-height: 1.45; }
+#mesh-map .leaflet-popup-scrolled { border: 0; }
+.mesh-popup strong { display: block; padding-right: 1rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+.mesh-popup .mesh-heard { color: var(--muted); }
+.mesh-popup .mesh-tag { display: block; font-weight: 600; color: #f59e0b; }
+:root[data-theme="light"] .mesh-popup .mesh-tag { color: #b45309; }
+.mesh-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 0.8rem; margin: 0.7rem 0; }
+.mesh-popup dt { color: var(--muted); }
+.mesh-popup dd { overflow-wrap: anywhere; }
+.mesh-popup h4 { padding-top: 0.6rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+#mesh-map .mesh-popup p { margin: 0.2rem 0 0; color: var(--muted); }
+.mesh-popup ul { list-style: none; }
+.mesh-popup li { padding: 0.3rem 0; }
+.mesh-popup small { display: block; color: var(--muted); }
+.mesh-popup button { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; }
+.mesh-popup button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mesh-popup .mesh-copy { margin-left: 0.5rem; padding: 0.1rem 0.45rem; font-size: 0.78rem; border: 1px solid var(--border); border-radius: 6px; }
+.mesh-popup .mesh-neighbor { text-align: left; text-decoration: underline; overflow-wrap: anywhere; }
 #mesh-map .leaflet-bar a { background: var(--surface); color: var(--text); border-color: var(--border); }
 #mesh-map .leaflet-control-attribution { background: var(--surface); color: var(--muted); }
 #mesh-map .leaflet-control-attribution a { color: var(--accent); }
@@ -66,7 +82,11 @@
   background: var(--accent);
 }
 .mesh-key.quiet::before { background: transparent; border: 2px solid var(--muted); }
+.mesh-key.backbone::before { border: 2px solid #f59e0b; }
+.mesh-key.link::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; }
+.mesh-key[hidden] { display: none; }
 @media (max-width: 600px) {
   #mesh-map { height: 440px; }
+  #mesh-map.has-popup .leaflet-control-zoom { display: none; }
   .mesh-map-search { max-width: none; margin-left: 0; flex-basis: 100%; }
 }

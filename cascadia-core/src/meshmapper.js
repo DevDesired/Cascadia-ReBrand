@@ -21,23 +21,70 @@ function json(body, status, cacheControl) {
   });
 }
 
-// Pass on only what the map shows. Owner names, notes and keys are dropped.
+// Anything outside this box has a bad GPS position.
+const AREA = { south: 39, north: 60, west: -140, east: -108 };
+
+const num = (v) => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? undefined : Number(v));
+const text = (v, max) => (v ? String(v).trim().slice(0, max) || undefined : undefined);
+
+function simplifyRange(range) {
+  const block = range && (range.disc || range.first_hop);
+  if (!block) return undefined;
+  const typical = num(block.p50_km);
+  const far = num(block.p95_km);
+  return typical === undefined && far === undefined ? undefined : { typical, far, pings: num(block.n) };
+}
+
+// Pass on only what the map shows. Admin names and site notes are left out on
+// purpose: next to exact coordinates they can reveal who lives at an address.
 function simplify(list) {
-  const out = [];
+  const kept = [];
   for (const r of list) {
-    const lat = Number(r.lat);
-    const lon = Number(r.lon);
-    if (Number(r.enabled) !== 1) continue;
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;
-    out.push({
+    const lat = num(r.lat);
+    const lon = num(r.lon);
+    if (Number(r.enabled) !== 1 || lat === undefined || lon === undefined) continue;
+    if (lat < AREA.south || lat > AREA.north || lon < AREA.west || lon > AREA.east) continue;
+    kept.push({ r, lat, lon, key: String(r.hex_id || "").toUpperCase() });
+  }
+
+  const byKey = new Map();
+  const byPrefix = new Map(); // null means two repeaters share the prefix
+  kept.forEach(({ key }, i) => {
+    if (!key) return;
+    byKey.set(key, i);
+    const prefix = key.slice(0, 16);
+    byPrefix.set(prefix, byPrefix.has(prefix) ? null : i);
+  });
+  const find = (raw) => {
+    const key = String(raw || "").toUpperCase();
+    return byKey.get(key) ?? (key.length === 16 ? byPrefix.get(key) : undefined) ?? undefined;
+  };
+
+  return kept.map(({ r, lat, lon, key }, i) => {
+    const neighbors = [];
+    for (const n of Array.isArray(r.proven_neighbours) ? r.proven_neighbours : []) {
+      const to = find(n && n.key);
+      if (to !== undefined && to !== i) neighbors.push({ to, snr: num(n.snr), heard: num(n.heard_at) });
+    }
+    return {
       name: String(r.name || r.id || "Unnamed repeater").slice(0, 80),
       lat: Number(lat.toFixed(5)),
       lon: Number(lon.toFixed(5)),
-      heard: Number(r.last_heard) || null,
-      solar: r.power_source === "solar",
-    });
-  }
-  return out;
+      heard: num(r.last_heard) || null,
+      added: num(r.created_at),
+      id: text(r.id, 12),
+      key: key || undefined,
+      hardware: text(r.hardware, 80),
+      antenna: text(r.antenna, 80),
+      power: text(r.power, 20),
+      source: text(r.power_source, 20),
+      height: num(r.height_m),
+      elevation: num(r.height_asl_m),
+      range: simplifyRange(r.range),
+      backbone: Number(r.backbone) === 1 || undefined,
+      neighbors: neighbors.length ? neighbors : undefined,
+    };
+  });
 }
 
 export async function handleRepeaters(request, env, ctx) {
@@ -47,8 +94,8 @@ export async function handleRepeaters(request, env, ctx) {
 
   const cache = caches.default;
   const origin = new URL(request.url).origin;
-  const dataKey = new Request(`${origin}/__cache/repeaters-v1`);
-  const waitKey = new Request(`${origin}/__cache/repeaters-v1-wait`);
+  const dataKey = new Request(`${origin}/__cache/repeaters-v2`);
+  const waitKey = new Request(`${origin}/__cache/repeaters-v2-wait`);
   const now = Math.floor(Date.now() / 1000);
 
   const cached = await cache.match(dataKey);
