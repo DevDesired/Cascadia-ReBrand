@@ -30,12 +30,34 @@ function applyCommonHeaders(sourceHeaders, { isHtmlRoute, setCookie }) {
   return headers;
 }
 
+async function serveBranded404(request, env, url, { mobile, isHtmlRoute, setCookie }) {
+  const candidates = mobile ? ["/mobile/404.html", "/404.html"] : ["/404.html"];
+
+  for (const fallbackPath of candidates) {
+    const fallbackReq = new Request(new URL(fallbackPath, url.origin), {
+      method: "GET",
+      headers: request.headers,
+    });
+    const fallbackRes = await env.ASSETS.fetch(fallbackReq);
+    if (fallbackRes.ok) {
+      const headers = applyCommonHeaders(fallbackRes.headers, { isHtmlRoute, setCookie });
+      headers.set("content-type", "text/html; charset=utf-8");
+      return new Response(request.method === "HEAD" ? null : fallbackRes.body, {
+        status: 404,
+        statusText: "Not Found",
+        headers,
+      });
+    }
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const cookies = parseCookies(request.headers.get("Cookie"));
 
-    // Optional manual override: ?view=desktop or ?view=mobile
     const viewParam = url.searchParams.get("view");
     let setCookie = null;
     let mode = cookies.em_view;
@@ -47,13 +69,11 @@ export default {
 
     const mobile = mode ? mode === "mobile" : isMobileRequest(request);
 
-    // Only swaps HTML documents; leaves CSS, JS, images, and manifest untouched
     const isHtmlRoute =
       url.pathname === "/" ||
       url.pathname.endsWith(".html") ||
       !url.pathname.includes(".");
 
-    let targetUrl = request.url;
     if (isHtmlRoute && mobile && !url.pathname.startsWith("/mobile/")) {
       const mobilePath =
         url.pathname === "/" ? "/mobile/index.html" : `/mobile${url.pathname}`;
@@ -68,25 +88,15 @@ export default {
       }
     }
 
-    const assetRes = await env.ASSETS.fetch(new Request(targetUrl, request));
+    const assetRes = await env.ASSETS.fetch(request);
 
-    // Serve branded 404.html on missing routes (preferring /mobile/404.html if present)
     if (assetRes.status === 404 && isHtmlRoute) {
-      const candidates = mobile ? ["/mobile/404.html", "/404.html"] : ["/404.html"];
-
-      for (const fallbackPath of candidates) {
-        const fallbackReq = new Request(new URL(fallbackPath, url.origin), request);
-        const fallbackRes = await env.ASSETS.fetch(fallbackReq);
-        if (fallbackRes.ok) {
-          const headers = applyCommonHeaders(fallbackRes.headers, { isHtmlRoute, setCookie });
-          headers.set("content-type", "text/html; charset=utf-8");
-          return new Response(fallbackRes.body, {
-            status: 404,
-            statusText: "Not Found",
-            headers,
-          });
-        }
-      }
+      const branded404 = await serveBranded404(request, env, url, {
+        mobile,
+        isHtmlRoute,
+        setCookie,
+      });
+      if (branded404) return branded404;
     }
 
     return new Response(assetRes.body, {
