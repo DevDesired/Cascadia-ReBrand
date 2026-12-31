@@ -380,12 +380,14 @@ pre,
   max-width: none;
 }
 
-.video-card video {
+.video-card video,
+.video-card iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 460px;
+  min-height: 320px;
   max-height: 760px;
+  border: 0;
   object-fit: contain;
   background: #000000;
 }
