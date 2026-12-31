@@ -1,0 +1,8 @@
+src
+wrangler.jsonc
+node_modules
+.wrangler
+.git
+.dev.vars*
+.env*
+.assetsignore

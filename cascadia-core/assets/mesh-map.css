@@ -1,0 +1,72 @@
+.mesh-map-card {
+  margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+.mesh-map-card[hidden] { display: none; }
+.mesh-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  padding: 1rem 1.15rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.mesh-stat strong { display: block; font-size: 1.4rem; line-height: 1.2; color: var(--accent); }
+.mesh-stat span { font-size: 0.85rem; color: var(--muted); }
+.mesh-map-search { flex: 1 1 230px; margin-left: auto; max-width: 340px; }
+.mesh-map-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.mesh-map-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#mesh-map { height: 560px; background: var(--bg); z-index: 0; font: inherit; }
+/* One basemap, darkened to match the site's dark theme. */
+:root:not([data-theme="light"]) #mesh-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9) saturate(0.35);
+}
+#mesh-map .leaflet-popup-content-wrapper,
+#mesh-map .leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+#mesh-map .leaflet-popup-content strong { display: block; font-size: 1rem; overflow-wrap: anywhere; }
+#mesh-map .leaflet-popup-content span { display: block; color: var(--muted); }
+#mesh-map .leaflet-bar a { background: var(--surface); color: var(--text); border-color: var(--border); }
+#mesh-map .leaflet-control-attribution { background: var(--surface); color: var(--muted); }
+#mesh-map .leaflet-control-attribution a { color: var(--accent); }
+.mesh-map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding: 0.8rem 1.15rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+.mesh-map-foot a { color: var(--accent); }
+.mesh-key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.mesh-key.quiet::before { background: transparent; border: 2px solid var(--muted); }
+@media (max-width: 600px) {
+  #mesh-map { height: 440px; }
+  .mesh-map-search { max-width: none; margin-left: 0; flex-basis: 100%; }
+}

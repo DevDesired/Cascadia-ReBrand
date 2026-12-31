@@ -1,3 +1,5 @@
+import { handleRepeaters } from "./meshmapper.js";
+
 const COOKIE_NAME = "em_view";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 const MOBILE_UA_RE = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i;
@@ -140,12 +142,16 @@ async function serveBranded404(request, env, url, { mobile, isHtmlRoute, setCook
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method Not Allowed", { status: 405 });
     }
 
     const url = new URL(request.url);
+    if (url.pathname === "/api/repeaters") {
+      return handleRepeaters(request, env, ctx);
+    }
+
     const queryView = url.searchParams.get("view");
     const isHttps = url.protocol === "https:";
     const setCookie =
