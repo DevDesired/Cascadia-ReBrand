@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
   <link rel="stylesheet" href="styles.css?v=7" />
   <link rel="stylesheet" href="assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="assets/mesh-map.css?v=2" />
+  <link rel="stylesheet" href="assets/mesh-map.css?v=3" />
   <style>
     .los-section {
       padding: 0 0 4rem;
@@ -252,6 +252,7 @@
             <span class="muted" id="mesh-search-result" role="status"></span>
           </div>
           <div id="mesh-map" role="region" aria-label="Map of MeshCore repeaters in the Pacific Northwest"></div>
+          <div class="mesh-detail" id="mesh-detail" role="region" aria-label="Repeater details" tabindex="-1" hidden></div>
           <div class="mesh-map-foot">
             <span class="mesh-key">Heard in the last 24 hours</span>
             <span class="mesh-key quiet">Not heard recently</span>
@@ -671,6 +672,6 @@
     runCheck();
   </script>
   <script src="assets/vendor/leaflet.js"></script>
-  <script src="assets/mesh-map.js?v=2"></script>
+  <script src="assets/mesh-map.js?v=3"></script>
 </body>
 </html>

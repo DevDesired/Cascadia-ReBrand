@@ -85,8 +85,39 @@
 .mesh-key.backbone::before { border: 2px solid #f59e0b; }
 .mesh-key.link::before { width: 16px; height: 3px; border-radius: 2px; vertical-align: middle; }
 .mesh-key[hidden] { display: none; }
+.mesh-detail {
+  position: relative;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 1rem 1.15rem;
+  font-size: 0.95rem;
+  border-top: 2px solid var(--accent);
+}
+.mesh-detail[hidden] { display: none; }
+.mesh-detail strong { padding-right: 2.5rem; }
+.mesh-detail .mesh-neighbor { min-height: 32px; }
+.mesh-detail .mesh-copy { padding: 0.3rem 0.7rem; }
+.mesh-detail-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.mesh-detail,
+#mesh-map .leaflet-popup-content { scrollbar-color: var(--muted) transparent; }
+#mesh-map { scroll-margin-top: 8px; }
+@media (max-height: 500px) {
+  #mesh-map { height: 60vh; }
+}
 @media (max-width: 600px) {
-  #mesh-map { height: 440px; }
-  #mesh-map.has-popup .leaflet-control-zoom { display: none; }
+  #mesh-map { height: 400px; }
   .mesh-map-search { max-width: none; margin-left: 0; flex-basis: 100%; }
 }

@@ -37,7 +37,11 @@
   document.getElementById("mesh-updated").textContent =
     `Updated ${new Date(data.updated * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`;
 
-  const map = L.map("mesh-map", { preferCanvas: true, scrollWheelZoom: false });
+  const map = L.map("mesh-map", {
+    // A bigger tap area around each dot, so small ones are easy to hit with a finger.
+    renderer: L.canvas({ tolerance: window.matchMedia("(pointer: coarse)").matches ? 10 : 3 }),
+    scrollWheelZoom: false,
+  });
   map.setView([47.3, -121.6], window.innerWidth < 600 ? 6 : 7);
   map.on("click focus", () => map.scrollWheelZoom.enable());
   map.on("mouseout", () => map.scrollWheelZoom.disable());
@@ -51,8 +55,8 @@
     getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const style = (r) => {
     const base = isRecent(r)
-      ? { radius: 6, weight: 1.5, color: color("--bg"), fillColor: color("--accent"), fillOpacity: 0.95 }
-      : { radius: 5, weight: 2, color: color("--muted"), fillColor: color("--bg"), fillOpacity: 0.6 };
+      ? { radius: 6, weight: 1.5, opacity: 1, color: color("--bg"), fillColor: color("--accent"), fillOpacity: 0.95 }
+      : { radius: 5, weight: 2, opacity: 1, color: color("--muted"), fillColor: color("--bg"), fillOpacity: 0.6 };
     return r.backbone ? { ...base, radius: 8, weight: 3, color: "#f59e0b" } : base;
   };
 
@@ -100,9 +104,6 @@
     });
     return btn;
   };
-
-  map.on("popupopen", () => map.getContainer().classList.add("has-popup"));
-  map.on("popupclose", () => map.getContainer().classList.remove("has-popup"));
 
   const lines = L.layerGroup().addTo(map);
   const drawLinks = (i) => {
@@ -161,9 +162,7 @@
       const btn = make("button", "mesh-neighbor", data.repeaters[j].name);
       btn.type = "button";
       btn.addEventListener("click", () => {
-        const target = byIndex.get(j);
-        if (!map.hasLayer(target)) target.addTo(map);
-        target.openPopup();
+        select(j);
       });
       const signal = n.snr === undefined ? "" : ` · SNR ${n.snr} dB`;
       li.append(btn, make("small", "", `${miles(km)}${signal}`));
@@ -173,26 +172,102 @@
     return box;
   };
 
-  // Quiet repeaters first, so recently heard ones are drawn on top.
+  // Small screens get the details in a panel under the map, so the map and the
+  // neighbor lines stay visible. Larger screens get a popup on the dot.
+  const smallScreen = window.matchMedia("(max-width: 700px), (max-height: 500px)");
+  const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const panel = document.getElementById("mesh-detail");
   const byIndex = new Map();
-  const popupHeight = window.innerWidth < 600 ? 300 : 380;
   let openIndex = null;
+  let openPopup = null;
+
+  // Fade everything except the chosen repeater and its neighbors.
+  const emphasize = (i) => {
+    const near = links[i];
+    byIndex.forEach((dot, k) => {
+      if (k !== i && !near.has(k)) dot.setStyle({ ...style(data.repeaters[k]), opacity: 0.18, fillOpacity: 0.12 });
+      else dot.setStyle(style(data.repeaters[k]));
+    });
+    drawLinks(i);
+    for (const k of [...near.keys(), i]) {
+      const dot = byIndex.get(k);
+      if (!map.hasLayer(dot)) dot.addTo(map);
+      dot.bringToFront();
+    }
+    byIndex.get(i).setStyle({ radius: 10, weight: 3, color: color("--text") });
+  };
+
+  const deselect = () => {
+    if (openIndex === null) return;
+    openIndex = null;
+    byIndex.forEach((dot, k) => dot.setStyle(style(data.repeaters[k])));
+    lines.clearLayers();
+    panel.hidden = true;
+    panel.replaceChildren();
+    if (openPopup) {
+      const popupToClose = openPopup;
+      openPopup = null;
+      popupToClose.remove();
+    }
+  };
+
+  const select = (i) => {
+    deselect();
+    openIndex = i;
+    const r = data.repeaters[i];
+    emphasize(i);
+
+    if (!smallScreen.matches) {
+      openPopup = L.popup({ minWidth: 250, maxWidth: 300, maxHeight: 380, autoPanPadding: [12, 12] })
+        .setLatLng([r.lat, r.lon])
+        .setContent(popup(i))
+        .openOn(map);
+      return;
+    }
+
+    const close = make("button", "mesh-detail-close", "\u00d7");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close repeater details");
+    close.addEventListener("click", deselect);
+    panel.replaceChildren(close, popup(i));
+    panel.hidden = false;
+    panel.scrollTop = 0;
+
+    const points = [i, ...links[i].keys()].map((k) => [data.repeaters[k].lat, data.repeaters[k].lon]);
+    if (points.length > 1) {
+      map.fitBounds(L.latLngBounds(points), { padding: [28, 28], maxZoom: 12, animate: false });
+    } else {
+      map.panTo(points[0], { animate: false });
+    }
+    map.getContainer().scrollIntoView({ block: "start", behavior: calmMotion.matches ? "auto" : "smooth" });
+  };
+
+  map.on("popupclose", (e) => {
+    if (e.popup === openPopup) {
+      openPopup = null;
+      deselect();
+    }
+  });
+  map.on("click", deselect);
+
+  // Quiet repeaters first, so recently heard ones are drawn on top.
   const dots = data.repeaters
     .map((r, i) => ({ r, i }))
     .sort((a, b) => (a.r.backbone || 0) - (b.r.backbone || 0) || isRecent(a.r) - isRecent(b.r))
     .map(({ r, i }) => {
       const dot = L.circleMarker([r.lat, r.lon], style(r))
-        .bindPopup(() => popup(i), { minWidth: 250, maxWidth: 300, maxHeight: popupHeight, autoPanPadding: [12, 12] })
-        .on("popupopen", () => { openIndex = i; drawLinks(i); })
-        .on("popupclose", () => { if (openIndex === i) { openIndex = null; lines.clearLayers(); } })
+        .on("click", (e) => {
+          L.DomEvent.stopPropagation(e);
+          select(i);
+        })
         .addTo(map);
       byIndex.set(i, dot);
-      return { r, dot };
+      return { r, i, dot };
     });
 
   new MutationObserver(() => {
     dots.forEach(({ r, dot }) => dot.setStyle(style(r)));
-    if (openIndex !== null) drawLinks(openIndex);
+    if (openIndex !== null) emphasize(openIndex);
   }).observe(
     document.documentElement,
     { attributes: true, attributeFilter: ["data-theme"] }
@@ -206,11 +281,13 @@
     timer = setTimeout(() => {
       const q = search.value.trim().toLowerCase();
       const hits = dots.filter(({ r }) => r.name.toLowerCase().includes(q));
+      if (q) deselect();
       dots.forEach((d) => (hits.includes(d) ? d.dot.addTo(map) : d.dot.remove()));
+      if (openIndex !== null) emphasize(openIndex);
       result.textContent = q ? `${hits.length} ${hits.length === 1 ? "match" : "matches"}` : "";
       if (q && hits.length) {
         map.fitBounds(L.latLngBounds(hits.map((d) => d.dot.getLatLng())), { maxZoom: 11, padding: [40, 40], animate: false });
-        if (hits.length === 1) hits[0].dot.openPopup(); // after the move, so the popup is panned into view
+        if (hits.length === 1) select(hits[0].i); // after the move, so the popup is panned into view
       }
     }, 250);
   });
