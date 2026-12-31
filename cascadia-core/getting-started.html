@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#34d399" />
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="site-header">
@@ -28,7 +28,7 @@
         Evergreen<span>Mesh</span>
       </a>
       <div class="nav-right">
-        <nav aria-label="Primary">
+        <nav id="primary-nav" aria-label="Primary">
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -41,6 +41,9 @@
         </nav>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
           Light Mode
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          &#9776;
         </button>
       </div>
     </div>
@@ -285,6 +288,17 @@
         toggleBtn.textContent = "Dark Mode";
       }
     });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.innerHTML = isOpen ? "&times;" : "&#9776;";
+      });
+    }
   </script>
 </body>
 </html>

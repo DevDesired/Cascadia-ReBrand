@@ -50,7 +50,7 @@ pre,
   margin: 0 auto;
 }
 
-/* Header & Navigation */
+/* Header & Navigation (Desktop untouched) */
 .site-header {
   position: sticky;
   top: 0;
@@ -138,6 +138,10 @@ pre,
 
 .theme-toggle:hover {
   background: var(--surface-alt);
+}
+
+.menu-toggle {
+  display: none;
 }
 
 /* Hero & Sections */
@@ -802,7 +806,7 @@ pre,
   gap: 1rem;
 }
 
-/* Mobile Layout & Navigation */
+/* Mobile-only hamburger menu and layout */
 @media (max-width: 860px) {
   .nav-wrap {
     flex-wrap: wrap;
@@ -819,29 +823,55 @@ pre,
     margin-left: auto;
   }
 
-  .nav-right nav {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     order: 3;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.15rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 38px;
+    height: 36px;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
-  .nav-right nav::-webkit-scrollbar {
+  .menu-toggle:hover {
+    background: var(--surface-alt);
+  }
+
+  .nav-right nav {
+    order: 4;
+    width: 100%;
     display: none;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-right nav.open {
+    display: block;
   }
 
   .nav-links {
-    flex-wrap: nowrap;
-    gap: 1rem;
-    padding-right: 0.5rem;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
   .nav-links a {
-    font-size: 0.9rem;
-    padding: 0.25rem 0;
-    display: inline-block;
+    display: block;
+    font-size: 0.98rem;
+    padding: 0.55rem 0.25rem;
+    border-radius: 6px;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: var(--surface-alt);
+    padding-left: 0.6rem;
   }
 
   .hero {
