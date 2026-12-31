@@ -18,7 +18,188 @@
   <meta name="theme-color" content="#34d399" />
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <style>
+    .los-section {
+      padding: 0 0 4rem;
+    }
+
+    .los-card {
+      padding: 2rem;
+      border-radius: 16px;
+      background: var(--surface, rgba(18, 28, 34, 0.85));
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .los-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .los-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .los-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .los-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+    }
+
+    .los-field input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.3));
+      background: var(--surface-alt, rgba(15, 23, 42, 0.65));
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .los-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .los-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.25));
+      background: rgba(9, 15, 20, 0.75);
+      margin-bottom: 1rem;
+    }
+
+    :root[data-theme="light"] .los-canvas-wrap {
+      background: #f8fafc;
+    }
+
+    #los-canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+    }
+
+    .los-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .los-stat {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--surface-alt, rgba(15, 23, 42, 0.5));
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+    }
+
+    .los-stat span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .los-stat strong {
+      font-size: 1.15rem;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .los-status {
+      font-size: 0.9rem;
+      min-height: 1.3em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .los-status.blocked {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .los-status.clear {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .disclaimer-box.disclaimer-alert {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1.5px solid rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.28);
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      animation: los-alert-blink 1.6s ease-in-out infinite;
+    }
+
+    .disclaimer-box.disclaimer-alert strong {
+      color: #ff6b6b;
+    }
+
+    :root[data-theme="light"] .disclaimer-box.disclaimer-alert {
+      background: rgba(220, 38, 38, 0.09);
+      border-color: #dc2626;
+      color: #1e293b;
+    }
+
+    :root[data-theme="light"] .disclaimer-box.disclaimer-alert strong {
+      color: #b91c1c;
+    }
+
+    @keyframes los-alert-blink {
+      0%, 100% {
+        opacity: 1;
+        border-color: rgba(239, 68, 68, 0.85);
+        box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+      }
+      50% {
+        opacity: 0.62;
+        border-color: rgba(239, 68, 68, 0.35);
+        box-shadow: 0 0 6px rgba(239, 68, 68, 0.1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .disclaimer-box.disclaimer-alert {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -52,7 +233,7 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Pacific Northwest · 910.525 MHz</span>
+        <span class="eyebrow">Pacific Northwest &middot; 910.525 MHz</span>
         <h1>Map &amp; Network</h1>
         <p>
           Our interactive live coverage map and regional node directory are currently being dialed
@@ -99,11 +280,110 @@
         </div>
       </div>
     </section>
+
+    <section class="los-section">
+      <div class="container">
+        <div class="los-card">
+          <div class="los-header">
+            <div>
+              <div class="los-badge">Launch Preview &middot; 910.525 MHz LOS</div>
+              <h2 style="margin-top: 0.65rem; margin-bottom: 0.35rem;">Line-of-Sight Elevation Check</h2>
+              <p class="muted" style="margin: 0;">
+                Estimate terrain clearance between two node coordinates using 4/3 Earth curvature and Open-Meteo elevation samples.
+              </p>
+            </div>
+            <a class="btn btn-secondary" href="host-a-node.html">Site Hosting Guide</a>
+          </div>
+
+          <div class="los-presets" aria-label="Sample Pacific Northwest paths">
+            <button type="button" class="btn btn-secondary" data-preset="47.6295,-122.3599,47.6204,-122.3491,20,25">
+              Kerry Park &rarr; Space Needle
+            </button>
+            <button type="button" class="btn btn-secondary" data-preset="47.0685,-122.2929,47.6062,-122.3321,25,25">
+              Graham &rarr; Seattle
+            </button>
+            <button type="button" class="btn btn-secondary" data-preset="47.5008,-122.0785,47.2529,-122.4443,30,20">
+              Cougar Mtn &rarr; Tacoma
+            </button>
+          </div>
+
+          <form id="los-form" class="los-grid">
+            <div class="los-field">
+              <label for="tx-lat">Point A Lat</label>
+              <input id="tx-lat" type="number" step="any" value="47.6295" required />
+            </div>
+            <div class="los-field">
+              <label for="tx-lon">Point A Lon</label>
+              <input id="tx-lon" type="number" step="any" value="-122.3599" required />
+            </div>
+            <div class="los-field">
+              <label for="tx-agl">Point A Height (ft AGL)</label>
+              <input id="tx-agl" type="number" min="0" max="500" step="1" value="20" required />
+            </div>
+            <div class="los-field">
+              <label for="rx-lat">Point B Lat</label>
+              <input id="rx-lat" type="number" step="any" value="47.6204" required />
+            </div>
+            <div class="los-field">
+              <label for="rx-lon">Point B Lon</label>
+              <input id="rx-lon" type="number" step="any" value="-122.3491" required />
+            </div>
+            <div class="los-field">
+              <label for="rx-agl">Point B Height (ft AGL)</label>
+              <input id="rx-agl" type="number" min="0" max="500" step="1" value="25" required />
+            </div>
+          </form>
+
+          <div class="btn-row" style="margin-bottom: 1rem;">
+            <button type="submit" form="los-form" id="los-run" class="btn btn-primary">Check Line of Sight</button>
+          </div>
+
+          <div id="los-status" class="los-status" role="status" aria-live="polite"></div>
+
+          <div class="los-canvas-wrap">
+            <canvas id="los-canvas" width="900" height="300" aria-label="Elevation profile chart"></canvas>
+          </div>
+
+          <div class="los-summary">
+            <div class="los-stat">
+              <span>Distance</span>
+              <strong id="los-distance">&mdash;</strong>
+            </div>
+            <div class="los-stat">
+              <span>Peak Terrain</span>
+              <strong id="los-peak">&mdash;</strong>
+            </div>
+            <div class="los-stat">
+              <span>Worst Clearance</span>
+              <strong id="los-clearance">&mdash;</strong>
+            </div>
+            <div class="los-stat">
+              <span>Verdict</span>
+              <strong id="los-verdict">&mdash;</strong>
+            </div>
+          </div>
+
+          <div class="disclaimer-box disclaimer-alert" role="note">
+            <strong>Disclaimer:</strong> Bare-earth DEM elevation data does not account for Pacific Northwest conifer canopy,
+            buildings, multipath, or feedline loss. Use this as a quick screening tool before mounting a rooftop or mast node.
+            Community node hosts are responsible for site permissions, RF safety, and local ordinances; Evergreen Mesh
+            provides this estimator as-is without warranty or liability for link performance or installations.
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-wrap">
+    <div class="container footer-wrap" style="align-items: center;">
       <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="mailto:km7dkx@gmail.com">Contact Webmaster</a>
+        <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
+          <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
+          Join Our Discord
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -142,6 +422,231 @@
         menuToggle.innerHTML = isOpen ? "&times;" : "&#9776;";
       });
     }
+
+    const SAMPLES = 36;
+    const FT_PER_M = 3.28084;
+    const KM_PER_MI = 1.60934;
+    const EARTH_RADIUS_KM_4_3 = 6371 * (4 / 3);
+    const cache = new Map();
+
+    const form = document.getElementById("los-form");
+    const runBtn = document.getElementById("los-run");
+    const statusEl = document.getElementById("los-status");
+    const canvas = document.getElementById("los-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function toRad(deg) {
+      return (deg * Math.PI) / 180;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function samplePoints(lat1, lon1, lat2, lon2, count) {
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const t = i / (count - 1);
+        pts.push({
+          t,
+          lat: lat1 + (lat2 - lat1) * t,
+          lon: lon1 + (lon2 - lon1) * t,
+        });
+      }
+      return pts;
+    }
+
+    function bulgeMeters(totalKm, t) {
+      const d1 = totalKm * t;
+      const d2 = totalKm * (1 - t);
+      return ((d1 * d2) / (2 * EARTH_RADIUS_KM_4_3)) * 1000;
+    }
+
+    async function fetchElevations(points) {
+      const key = points.map((p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`).join("|");
+      if (cache.has(key)) return cache.get(key);
+
+      const lats = points.map((p) => p.lat.toFixed(5)).join(",");
+      const lons = points.map((p) => p.lon.toFixed(5)).join(",");
+      const url = `https://api.open-meteo.com/v1/elevation?latitude=${encodeURIComponent(lats)}&longitude=${encodeURIComponent(lons)}`;
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Elevation API returned ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data.elevation) || data.elevation.length !== points.length) {
+        throw new Error("Unexpected elevation payload");
+      }
+      cache.set(key, data.elevation);
+      return data.elevation;
+    }
+
+    function drawProfile(distancesMi, groundFt, losFt, clearFt) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const pad = { top: 20, right: 20, bottom: 34, left: 56 };
+      const plotW = Math.max(10, w - pad.left - pad.right);
+      const plotH = Math.max(10, h - pad.top - pad.bottom);
+
+      const isLight = root.getAttribute("data-theme") === "light";
+      const gridColor = isLight ? "rgba(15, 23, 42, 0.12)" : "rgba(148, 163, 184, 0.16)";
+      const labelColor = isLight ? "#334155" : "#94a3b8";
+
+      ctx.clearRect(0, 0, w, h);
+
+      const allVals = [...groundFt, ...losFt];
+      const minY = Math.floor(Math.min(...allVals) / 100) * 100 - 100;
+      const maxY = Math.ceil(Math.max(...allVals) / 100) * 100 + 100;
+      const spanY = Math.max(1, maxY - minY);
+      const maxX = Math.max(0.1, distancesMi[distancesMi.length - 1]);
+
+      const xAt = (d) => pad.left + (d / maxX) * plotW;
+      const yAt = (v) => pad.top + (1 - (v - minY) / spanY) * plotH;
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.fillStyle = labelColor;
+      for (let i = 0; i <= 4; i++) {
+        const val = minY + (spanY * i) / 4;
+        const y = yAt(val);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillText(`${Math.round(val)} ft`, 6, y + 4);
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(xAt(0), yAt(minY));
+      groundFt.forEach((ft, i) => ctx.lineTo(xAt(distancesMi[i]), yAt(ft)));
+      ctx.lineTo(xAt(maxX), yAt(minY));
+      ctx.closePath();
+      ctx.fillStyle = "rgba(52, 211, 153, 0.22)";
+      ctx.fill();
+
+      ctx.beginPath();
+      groundFt.forEach((ft, i) => {
+        const x = xAt(distancesMi[i]);
+        const y = yAt(ft);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      const blocked = clearFt.some((c) => c < 0);
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      losFt.forEach((ft, i) => {
+        const x = xAt(distancesMi[i]);
+        const y = yAt(ft);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = blocked ? "#ef4444" : "#38bdf8";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = labelColor;
+      ctx.fillText("0 mi", pad.left, h - 10);
+      const midText = `${(maxX / 2).toFixed(1)} mi`;
+      ctx.fillText(midText, pad.left + plotW / 2 - 18, h - 10);
+      const endText = `${maxX.toFixed(1)} mi`;
+      ctx.fillText(endText, w - pad.right - 36, h - 10);
+    }
+
+    async function runCheck() {
+      const txLat = parseFloat(document.getElementById("tx-lat").value);
+      const txLon = parseFloat(document.getElementById("tx-lon").value);
+      const txAgl = parseFloat(document.getElementById("tx-agl").value) || 0;
+      const rxLat = parseFloat(document.getElementById("rx-lat").value);
+      const rxLon = parseFloat(document.getElementById("rx-lon").value);
+      const rxAgl = parseFloat(document.getElementById("rx-agl").value) || 0;
+
+      runBtn.disabled = true;
+      statusEl.className = "los-status";
+      statusEl.textContent = "Sampling terrain elevations...";
+
+      try {
+        const totalKm = haversineKm(txLat, txLon, rxLat, rxLon);
+        const totalMi = totalKm / KM_PER_MI;
+        const points = samplePoints(txLat, txLon, rxLat, rxLon, SAMPLES);
+        const elevM = await fetchElevations(points);
+
+        const groundFt = elevM.map((m) => m * FT_PER_M);
+        const distancesMi = points.map((p) => p.t * totalMi);
+
+        const startFt = groundFt[0] + txAgl;
+        const endFt = groundFt[groundFt.length - 1] + rxAgl;
+
+        const losFt = points.map((p, i) => {
+          const lineFt = startFt + (endFt - startFt) * p.t;
+          const bulgeFt = bulgeMeters(totalKm, p.t) * FT_PER_M;
+          return lineFt - bulgeFt;
+        });
+
+        const clearFt = groundFt.map((g, i) => losFt[i] - g);
+        const minClear = Math.min(...clearFt);
+        const peakFt = Math.max(...groundFt);
+        const blocked = minClear < 0;
+
+        document.getElementById("los-distance").textContent = `${totalMi.toFixed(1)} mi`;
+        document.getElementById("los-peak").textContent = `${Math.round(peakFt)} ft`;
+        document.getElementById("los-clearance").textContent = `${Math.round(minClear)} ft`;
+
+        const verdictEl = document.getElementById("los-verdict");
+        if (blocked) {
+          verdictEl.textContent = "Terrain Blocked";
+          statusEl.className = "los-status blocked";
+          statusEl.textContent = `Obstructed by bare terrain (~${Math.abs(Math.round(minClear))} ft short). Try higher masts or a relay ridge.`;
+        } else {
+          verdictEl.textContent = "Clear (Bare Earth)";
+          statusEl.className = "los-status clear";
+          statusEl.textContent = `Bare-earth line of sight is clear (minimum margin: ${Math.round(minClear)} ft).`;
+        }
+
+        drawProfile(distancesMi, groundFt, losFt, clearFt);
+      } catch (err) {
+        statusEl.className = "los-status blocked";
+        statusEl.textContent = `Could not load elevation data: ${err.message}`;
+      } finally {
+        runBtn.disabled = false;
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCheck();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [lat1, lon1, lat2, lon2, agl1, agl2] = btn.dataset.preset.split(",");
+        document.getElementById("tx-lat").value = lat1;
+        document.getElementById("tx-lon").value = lon1;
+        document.getElementById("rx-lat").value = lat2;
+        document.getElementById("rx-lon").value = lon2;
+        document.getElementById("tx-agl").value = agl1;
+        document.getElementById("rx-agl").value = agl2;
+        runCheck();
+      });
+    });
+
+    runCheck();
   </script>
 </body>
 </html>

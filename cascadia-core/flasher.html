@@ -19,6 +19,153 @@
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
   <link rel="stylesheet" href="styles.css?v=6" />
+  <style>
+    .flasher-construction {
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem 2rem;
+      text-align: center;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 58%),
+        var(--surface, rgba(18, 28, 34, 0.88));
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.28),
+        inset 0 0 36px rgba(245, 158, 11, 0.06);
+    }
+
+    :root[data-theme="light"] .flasher-construction {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.12), transparent 58%),
+        rgba(255, 255, 255, 0.94);
+      border-color: rgba(217, 119, 6, 0.45);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .construction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+      margin-bottom: 1.25rem;
+      animation: amber-pulse 1.8s ease-in-out infinite;
+    }
+
+    :root[data-theme="light"] .construction-pill {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(217, 119, 6, 0.55);
+      box-shadow: 0 0 14px rgba(217, 119, 6, 0.2);
+    }
+
+    .construction-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+      animation: amber-dot-blink 1.2s ease-in-out infinite;
+    }
+
+    .construction-title {
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      text-shadow:
+        0 0 12px rgba(245, 158, 11, 0.55),
+        0 0 28px rgba(245, 158, 11, 0.28);
+      margin: 0 0 0.85rem;
+      animation: amber-glow-text 2.2s ease-in-out infinite;
+    }
+
+    :root[data-theme="light"] .construction-title {
+      color: #b45309;
+      text-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .construction-text {
+      max-width: 56ch;
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .flasher-construction .btn-row {
+      justify-content: center;
+    }
+
+    .status-dot.status-amber {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+      animation: amber-dot-blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes amber-glow-text {
+      0%, 100% {
+        opacity: 1;
+        text-shadow:
+          0 0 14px rgba(245, 158, 11, 0.65),
+          0 0 32px rgba(245, 158, 11, 0.35);
+      }
+      50% {
+        opacity: 0.72;
+        text-shadow:
+          0 0 6px rgba(245, 158, 11, 0.3),
+          0 0 14px rgba(245, 158, 11, 0.14);
+      }
+    }
+
+    @keyframes amber-pulse {
+      0%, 100% {
+        border-color: rgba(245, 158, 11, 0.65);
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.32);
+      }
+      50% {
+        border-color: rgba(245, 158, 11, 0.28);
+        box-shadow: 0 0 6px rgba(245, 158, 11, 0.1);
+      }
+    }
+
+    @keyframes amber-dot-blink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.78);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .flasher-construction {
+        padding: 3rem 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .construction-pill,
+      .construction-dot,
+      .construction-title,
+      .status-dot.status-amber {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -76,28 +223,34 @@
         <div class="embed-card">
           <div class="embed-toolbar">
             <div class="embed-status">
-              <span class="status-dot"></span>
-              <span class="mono">apps.meshamerica.com</span>
+              <span class="status-dot status-amber"></span>
+              <span class="mono">apps.meshamerica.com &middot; Embed Pending</span>
             </div>
             <a class="btn btn-secondary btn-sm" href="https://apps.meshamerica.com/" target="_blank" rel="noopener noreferrer">
               Pop Out ↗
             </a>
           </div>
 
-          <iframe
-            class="embed-frame"
-            src="https://apps.meshamerica.com/"
-            title="MeshAmerica Web Flasher"
-            allow="serial; usb; bluetooth; clipboard-write; fullscreen"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-
-        <div class="callout">
-          <strong>Blank screen or USB permission blocked?</strong> Some browsers restrict Web Serial
-          device flashing inside embedded frames, or the remote host may block iframe embedding.
-          Click <strong>Open in New Tab</strong> above to run the flasher directly.
+          <div class="flasher-construction" role="status" aria-live="polite">
+            <div class="construction-pill">
+              <span class="construction-dot" aria-hidden="true"></span>
+              Under Construction
+            </div>
+            <h2 class="construction-title">Embedded Flasher Coming Soon</h2>
+            <p class="construction-text">
+              We are currently waiting on some backend changes to be completed before this is
+              operational. Until that goes live, launch the flasher directly in a new tab below.
+              It works the exact same way in Chrome, Edge, or Brave.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://apps.meshamerica.com/" target="_blank" rel="noopener noreferrer">
+                Open MeshAmerica Flasher ↗
+              </a>
+              <a class="btn btn-secondary" href="https://flasher.meshcore.io" target="_blank" rel="noopener noreferrer">
+                Official MeshCore Flasher
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -130,9 +283,15 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-wrap">
+    <div class="container footer-wrap" style="align-items: center;">
       <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
-      <span>Questions? <a href="mailto:km7dkx@gmail.com" style="color: var(--accent); text-decoration: none;">km7dkx@gmail.com</a></span>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="mailto:km7dkx@gmail.com">Contact Webmaster</a>
+        <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
+          <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
+          Join Our Discord
+        </a>
+      </div>
     </div>
   </footer>
 
