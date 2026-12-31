@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Map &amp; Network - Evergreen Mesh</title>
+  <meta name="description" content="Evergreen Mesh live coverage map and regional node directory for the Pacific Northwest 910.525 MHz MeshCore network." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -33,29 +34,29 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Coverage &amp; Neighbor Meshes</span>
-        <h1>Regional Coverage &amp; Connected Meshes</h1>
+        <span class="eyebrow">Pacific Northwest · 910.525 MHz</span>
+        <h1>Map &amp; Network</h1>
         <p>
-          Our interactive live coverage map, telemetry viewer, and regional node directory are
-          currently being dialed in. Check back soon as we bring our Pacific Northwest 915 MHz
-          network view online.
+          Our interactive live coverage map and regional node directory are currently being dialed
+          in. Check back soon as we bring our Pacific Northwest 910.525 MHz network view online.
         </p>
 
-        <div class="map-coming-soon" role="region" aria-label="Interactive Mesh Map Coming Soon">
-          <div class="map-grid-bg" aria-hidden="true"></div>
-          <div class="map-radar-ring ring-1" aria-hidden="true"></div>
-          <div class="map-radar-ring ring-2" aria-hidden="true"></div>
-          <div class="map-radar-ring ring-3" aria-hidden="true"></div>
-          <div class="map-radar-sweep" aria-hidden="true"></div>
+        <div class="map-coming-soon">
+          <div class="map-grid-bg"></div>
+          <div class="map-radar-ring ring-1"></div>
+          <div class="map-radar-ring ring-2"></div>
+          <div class="map-radar-ring ring-3"></div>
+          <div class="map-radar-sweep"></div>
 
-          <svg class="map-mesh-lines" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <line x1="150" y1="110" x2="400" y2="200" />
-            <line x1="400" y1="200" x2="640" y2="120" />
-            <line x1="400" y1="200" x2="620" y2="295" />
-            <line x1="400" y1="200" x2="210" y2="300" />
-            <line x1="150" y1="110" x2="210" y2="300" />
-            <line x1="640" y1="120" x2="620" y2="295" />
+          <svg class="map-mesh-lines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="180" y1="104" x2="500" y2="200" />
+            <line x1="810" y1="116" x2="500" y2="200" />
+            <line x1="790" y1="304" x2="500" y2="200" />
+            <line x1="250" y1="304" x2="500" y2="200" />
+            <line x1="180" y1="104" x2="810" y2="116" />
+            <line x1="250" y1="304" x2="790" y2="304" />
           </svg>
+
           <span class="mesh-dot dot-1" aria-hidden="true"></span>
           <span class="mesh-dot dot-2" aria-hidden="true"></span>
           <span class="mesh-dot dot-3" aria-hidden="true"></span>
@@ -64,40 +65,20 @@
 
           <div class="map-coming-content">
             <div class="status-pill">
-              <span class="status-dot"></span>
-              <span>Live Map &amp; Telemetry</span>
+              <span class="status-dot" aria-hidden="true"></span>
+              In Development
             </div>
             <h2>Coming Soon</h2>
             <p>
-              We are finalizing our live MeshCore coverage map, repeater analyzer, and regional
-              link overlays. Want to help grow the footprint before launch?
+              We are working on our own live MeshCore coverage map, and repeater analyzer. Want
+              to help grow the footprint before launch?
             </p>
             <div class="btn-row map-cta-row">
               <a class="btn btn-primary" href="host-a-node.html">Host a Node</a>
               <a class="btn btn-secondary" href="getting-started.html">Getting Started</a>
-              <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">Join Discord</a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container grid-2">
-        <article class="card">
-          <h3>Live Coverage &amp; Telemetry</h3>
-          <p>
-            Once finalized, this page will embed our interactive map and analyzer endpoints so you
-            can inspect active repeaters, signal paths, and regional 915 MHz LoRa coverage in real time.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Adjacent &amp; Other Meshes</h3>
-          <p>
-            We will also list neighboring Pacific Northwest mesh communities and local sub-networks
-            here to help operators stay connected while traveling or linking across areas.
-          </p>
-        </article>
       </div>
     </section>
   </main>
@@ -105,7 +86,6 @@
   <footer class="site-footer">
     <div class="container footer-wrap">
       <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
-      <span>Questions? <a href="mailto:km7dkx@gmail.com" style="color: var(--accent); text-decoration: none;">km7dkx@gmail.com</a></span>
     </div>
   </footer>
 
