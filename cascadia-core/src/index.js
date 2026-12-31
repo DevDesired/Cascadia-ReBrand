@@ -76,6 +76,12 @@ function applyCommonHeaders(sourceHeaders, { isHtmlRoute, setCookie }) {
   return headers;
 }
 
+// 304 means "your cached copy is still good". It is a success, not a missing
+// page, but Response.ok is false for it, so it has to be allowed explicitly.
+function isFound(res) {
+  return res.ok || res.status === 304;
+}
+
 async function fetchAsset(env, origin, assetPath, request) {
   const assetReq = new Request(new URL(assetPath, origin), {
     method: request.method === "HEAD" ? "HEAD" : "GET",
@@ -85,13 +91,24 @@ async function fetchAsset(env, origin, assetPath, request) {
 }
 
 async function serveBranded404(request, env, url, { mobile, isHtmlRoute, setCookie }) {
+  // Ask for the full 404 page every time. The visitor's cache headers belong to
+  // the URL they requested, so they must not be applied to 404.html.
+  const fullRequest = new Request(request);
+  for (const name of ["if-none-match", "if-modified-since", "range", "if-range"]) {
+    fullRequest.headers.delete(name);
+  }
+
   const candidates = mobile ? ["/mobile/404.html", "/404.html"] : ["/404.html"];
 
   for (const fallbackPath of candidates) {
-    const fallbackRes = await fetchAsset(env, url.origin, fallbackPath, request);
+    const fallbackRes = await fetchAsset(env, url.origin, fallbackPath, fullRequest);
     if (fallbackRes.ok) {
       const headers = applyCommonHeaders(fallbackRes.headers, { isHtmlRoute, setCookie });
       headers.set("content-type", "text/html; charset=utf-8");
+      // Never let a browser store the 404 page in place of a real file.
+      headers.set("cache-control", "no-store");
+      headers.delete("etag");
+      headers.delete("last-modified");
 
       if (request.method === "HEAD") {
         return new Response(null, { status: 404, statusText: "Not Found", headers });
@@ -142,11 +159,11 @@ export default {
 
     let assetRes = await fetchAsset(env, url.origin, primaryPath, request);
 
-    if (!assetRes.ok && mobile && primaryPath !== url.pathname) {
+    if (!isFound(assetRes) && mobile && primaryPath !== url.pathname) {
       assetRes = await fetchAsset(env, url.origin, url.pathname, request);
     }
 
-    if (!assetRes.ok) {
+    if (!isFound(assetRes)) {
       return serveBranded404(request, env, url, { mobile, isHtmlRoute, setCookie });
     }
 
