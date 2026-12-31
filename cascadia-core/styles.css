@@ -298,6 +298,74 @@ pre,
   margin-top: 1.25rem;
 }
 
+/* High-Visibility Blinking Red Disclaimer Alert */
+.alert-disclaimer {
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 8px;
+  border: 2px solid #ef4444;
+  background: rgba(239, 68, 68, 0.16);
+  color: #fee2e2;
+  animation: disclaimer-blink 1.6s ease-in-out infinite;
+}
+
+.alert-disclaimer-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ff6b6b;
+  margin-bottom: 0.45rem;
+}
+
+.alert-disclaimer p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+:root[data-theme="light"] .alert-disclaimer {
+  background: rgba(220, 38, 38, 0.1);
+  color: #7f1d1d;
+  animation: disclaimer-blink-light 1.6s ease-in-out infinite;
+}
+
+:root[data-theme="light"] .alert-disclaimer-title {
+  color: #b91c1c;
+}
+
+@keyframes disclaimer-blink {
+  0%, 100% {
+    border-color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.12);
+    box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+  }
+  50% {
+    border-color: #ff6b6b;
+    background-color: rgba(239, 68, 68, 0.28);
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.55);
+  }
+}
+
+@keyframes disclaimer-blink-light {
+  0%, 100% {
+    border-color: #dc2626;
+    background-color: rgba(220, 38, 38, 0.08);
+    box-shadow: 0 0 0 rgba(220, 38, 38, 0);
+  }
+  50% {
+    border-color: #ef4444;
+    background-color: rgba(220, 38, 38, 0.2);
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-disclaimer {
+    animation: none;
+  }
+}
+
 /* Device Cards & Companions */
 .device-grid {
   display: grid;

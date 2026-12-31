@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page Not Found | Evergreen Mesh</title>
+  <meta name="description" content="The requested Evergreen Mesh page could not be found." />
+  <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
+  <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Evergreen Mesh" />
+  <meta property="og:title" content="404 - Page Not Found | Evergreen Mesh" />
+  <meta property="og:description" content="The requested Evergreen Mesh page could not be found." />
+  <meta property="og:url" content="https://evergreenmesh.com/404.html" />
+  <meta property="og:image" content="https://evergreenmesh.com/assets/EvergreenBig.png" />
+  <meta name="theme-color" content="#34d399" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+  <style>
+    .error-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 150px);
+      display: flex;
+      align-items: center;
+      padding: 4rem 0;
+    }
+
+    .error-card {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 16px;
+      background: rgba(18, 28, 34, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    :root[data-theme="light"] .error-card {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+    }
+
+    .error-radar-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .error-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(239, 68, 68, 0.5);
+      animation: signal-ping 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+
+    .error-ring:nth-child(2) {
+      animation-delay: 0.9s;
+    }
+
+    .error-ring:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+
+    .error-code {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.38);
+      animation: node-float 3.4s ease-in-out infinite;
+    }
+
+    :root[data-theme="light"] .error-code {
+      border-color: #dc2626;
+      box-shadow: 0 0 22px rgba(220, 38, 38, 0.25);
+    }
+
+    .error-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff6b6b;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      margin-bottom: 1rem;
+    }
+
+    :root[data-theme="light"] .error-status-pill {
+      color: #b91c1c;
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .error-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: error-dot-blink 1.2s ease-in-out infinite;
+    }
+
+    .error-card h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+
+    .error-card p {
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 48ch;
+    }
+
+    .error-card .btn-row {
+      justify-content: center;
+    }
+
+    @keyframes signal-ping {
+      0% {
+        transform: scale(0.62);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes node-float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes error-dot-blink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(0.75);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .error-hero {
+        padding: 2.5rem 0;
+        min-height: auto;
+      }
+
+      .error-card {
+        padding: 2.25rem 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .error-ring,
+      .error-code,
+      .error-status-dot {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/EvergreenMeshLogo.png" alt="Evergreen Mesh logo" class="brand-logo" />
+        Evergreen<span>Mesh</span>
+      </a>
+      <div class="nav-right">
+        <nav id="primary-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="hardware.html">Devices</a></li>
+            <li><a href="host-a-node.html">Host a Node</a></li>
+            <li><a href="map.html">Map &amp; Network</a></li>
+            <li><a href="flasher.html">Flasher</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
+          Light Mode
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero error-hero">
+      <div class="map-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="error-card">
+          <div class="error-radar-wrap" aria-hidden="true">
+            <span class="error-ring"></span>
+            <span class="error-ring"></span>
+            <span class="error-ring"></span>
+            <div class="error-code mono">404</div>
+          </div>
+
+          <div class="error-status-pill">
+            <span class="error-status-dot" aria-hidden="true"></span>
+            Error 404 &middot; Path Not Found
+          </div>
+
+          <h1>No Repeater Heard That Path</h1>
+          <p>
+            That page isn't on the Evergreen Mesh directory. It may have moved or
+            the link has a typo. Jump back to a working page below.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="index.html">Back to Home</a>
+            <a class="btn btn-secondary" href="getting-started.html">Getting Started</a>
+            <a class="btn btn-secondary" href="flasher.html">Web Flasher</a>
+            <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
+              <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
+              Join Our Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap" style="align-items: center;">
+      <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
+      <a class="btn btn-secondary" href="mailto:km7dkx@gmail.com">Contact Webmaster</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      root.setAttribute("data-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      if (isLight) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.innerHTML = isOpen ? "&times;" : "&#9776;";
+      });
+    }
+  </script>
+</body>
+</html>
