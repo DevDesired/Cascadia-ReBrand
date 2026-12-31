@@ -19,6 +19,17 @@ function parseCookies(cookieHeader) {
   return out;
 }
 
+function applyCommonHeaders(sourceHeaders, { isHtmlRoute, setCookie }) {
+  const headers = new Headers(sourceHeaders);
+  if (isHtmlRoute) {
+    headers.append("Vary", "User-Agent");
+  }
+  if (setCookie) {
+    headers.append("Set-Cookie", setCookie);
+  }
+  return headers;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -49,30 +60,39 @@ export default {
       const candidate = new Request(new URL(mobilePath, url.origin), request);
       const mobileAsset = await env.ASSETS.fetch(candidate);
       if (mobileAsset.status !== 404) {
-        const headers = new Headers(mobileAsset.headers);
-        headers.append("Vary", "User-Agent");
-        if (setCookie) headers.append("Set-Cookie", setCookie);
         return new Response(mobileAsset.body, {
           status: mobileAsset.status,
           statusText: mobileAsset.statusText,
-          headers,
+          headers: applyCommonHeaders(mobileAsset.headers, { isHtmlRoute, setCookie }),
         });
       }
     }
 
     const assetRes = await env.ASSETS.fetch(new Request(targetUrl, request));
-    const headers = new Headers(assetRes.headers);
-    if (isHtmlRoute) {
-      headers.append("Vary", "User-Agent");
-    }
-    if (setCookie) {
-      headers.append("Set-Cookie", setCookie);
+
+    // Serve branded 404.html on missing routes (preferring /mobile/404.html if present)
+    if (assetRes.status === 404 && isHtmlRoute) {
+      const candidates = mobile ? ["/mobile/404.html", "/404.html"] : ["/404.html"];
+
+      for (const fallbackPath of candidates) {
+        const fallbackReq = new Request(new URL(fallbackPath, url.origin), request);
+        const fallbackRes = await env.ASSETS.fetch(fallbackReq);
+        if (fallbackRes.ok) {
+          const headers = applyCommonHeaders(fallbackRes.headers, { isHtmlRoute, setCookie });
+          headers.set("content-type", "text/html; charset=utf-8");
+          return new Response(fallbackRes.body, {
+            status: 404,
+            statusText: "Not Found",
+            headers,
+          });
+        }
+      }
     }
 
     return new Response(assetRes.body, {
       status: assetRes.status,
       statusText: assetRes.statusText,
-      headers,
+      headers: applyCommonHeaders(assetRes.headers, { isHtmlRoute, setCookie }),
     });
   },
 };
