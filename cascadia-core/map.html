@@ -245,7 +245,7 @@
         <div class="mesh-map-card" id="mesh-map-card" hidden>
           <div class="mesh-map-bar">
             <div class="mesh-stat"><strong id="mesh-total"></strong><span>repeaters mapped</span></div>
-            <div class="mesh-stat"><strong id="mesh-recent"></strong><span>heard in the last 24 hours</span></div>
+            <div class="mesh-stat"><strong id="mesh-recent"></strong><span>heard in the last 4 days</span></div>
             <div class="mesh-map-search">
               <input type="search" id="mesh-search" placeholder="Search repeaters by name" aria-label="Search repeaters by name" />
             </div>
@@ -254,8 +254,8 @@
           <div id="mesh-map" role="region" aria-label="Map of MeshCore repeaters in the Pacific Northwest"></div>
           <div class="mesh-detail" id="mesh-detail" role="region" aria-label="Repeater details" tabindex="-1" hidden></div>
           <div class="mesh-map-foot">
-            <span class="mesh-key">Heard in the last 24 hours</span>
-            <span class="mesh-key quiet">Not heard recently</span>
+            <span class="mesh-key">Heard in the last 4 days</span>
+            <span class="mesh-key quiet">Not heard in 4 days</span>
             <span class="mesh-key backbone" id="mesh-key-backbone" hidden>Backbone repeater</span>
             <span class="mesh-key link" id="mesh-key-link" hidden>Neighbor link (tap a dot)</span>
             <span id="mesh-updated"></span>
@@ -672,6 +672,6 @@
     runCheck();
   </script>
   <script src="assets/vendor/leaflet.js"></script>
-  <script src="assets/mesh-map.js?v=3"></script>
+  <script src="assets/mesh-map.js?v=4"></script>
 </body>
 </html>

@@ -21,7 +21,10 @@
     "See the MeshCore repeaters reported across the Pacific Northwest. Search by name or tap a dot for details.";
 
   const now = Date.now() / 1000;
-  const isRecent = (r) => r.heard && now - r.heard < 86400;
+  // Repeaters advertise every 47 hours by default. Four days allows for one
+  // missed advert, so nobody has to advertise more often to stay green.
+  const RECENT_SECONDS = 96 * 60 * 60;
+  const isRecent = (r) => r.heard && now - r.heard < RECENT_SECONDS;
   const ago = (t) => {
     if (!t) return "Last heard: unknown";
     const m = Math.max(0, Math.round((now - t) / 60));
