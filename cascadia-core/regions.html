@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding Regions - Evergreen Mesh</title>
+  <meta name="description" content="What MeshCore regions are, how to use them in the app, and which region tag to use in Washington, Oregon, Idaho, Montana and British Columbia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Evergreen Mesh" />
+  <meta property="og:title" content="Understanding Regions - Evergreen Mesh" />
+  <meta property="og:description" content="What MeshCore regions are, how to use them in the app, and which region tag to use in Washington, Oregon, Idaho, Montana and British Columbia." />
+  <meta property="og:url" content="https://evergreenmesh.com/regions.html" />
+  <meta property="og:image" content="https://evergreenmesh.com/assets/EvergreenBig.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Understanding Regions - Evergreen Mesh" />
+  <meta name="twitter:description" content="What MeshCore regions are, how to use them in the app, and which region tag to use in Washington, Oregon, Idaho, Montana and British Columbia." />
+  <meta name="twitter:image" content="https://evergreenmesh.com/assets/EvergreenBig.png" />
+  <meta name="theme-color" content="#34d399" />
+  <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
+  <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/EvergreenMeshLogo.png" alt="Evergreen Mesh logo" class="brand-logo" />
+        Evergreen<span>Mesh</span>
+      </a>
+      <div class="nav-right">
+        <nav id="primary-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="getting-started.html">Getting Started</a></li>
+            <li><a href="hardware.html">Devices</a></li>
+            <li><a href="host-a-node.html">Host a Node</a></li>
+            <li class="nav-drop">
+              <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="regions-menu">Regions <span class="nav-caret" aria-hidden="true"></span></button>
+              <ul class="nav-drop-menu" id="regions-menu">
+                <li><a class="active" href="regions.html">Understanding Regions</a></li>
+                <li><a href="region-config.html">Region Config</a></li>
+              </ul>
+            </li>
+            <li><a href="map.html">Map &amp; Network</a></li>
+            <li><a href="flasher.html">Flasher</a></li>
+          </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark mode">
+          Light Mode
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mesh-status">
+    <div class="container mesh-status-wrap">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="node-count">Checking the mesh...</span>
+    </div>
+  </div>
+
+  <main class="region-page">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Regions</span>
+        <h1>Understanding Regions</h1>
+        <p>
+          Regions are short tags, like <code>sea</code> or <code>or</code>, that tell repeaters which
+          messages to pass along. They keep local chat local, so the mesh stays usable as it grows.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="region-config.html">Set Up My Repeater</a>
+          <a class="btn btn-secondary" href="#use-in-app">Use Regions in the App</a>
+          <a class="btn btn-secondary" href="#find-your-tag">Find Your Tag</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Why We Use Them</h2>
+        <p class="section-intro">
+          Without a region, a channel message floods outward through every repeater it can reach. A
+          "good morning" in Seattle can use up airtime in Boise and Medford. With a region on it, only
+          repeaters carrying that tag forward it.
+        </p>
+        <div class="scope-demo">
+          <div class="scope-controls">
+            <h3 id="scope-label">Try it: send a message with this scope</h3>
+            <div class="scope-btns" role="group" aria-labelledby="scope-label">
+                <button type="button" class="scope-btn" data-scope="sea" aria-pressed="true"><code>sea</code> Seattle</button>
+                <button type="button" class="scope-btn" data-scope="w-wa" aria-pressed="false"><code>w-wa</code> Western WA</button>
+                <button type="button" class="scope-btn" data-scope="wa" aria-pressed="false"><code>wa</code> Washington</button>
+                <button type="button" class="scope-btn" data-scope="or" aria-pressed="false"><code>or</code> Oregon</button>
+                <button type="button" class="scope-btn" data-scope="inw" aria-pressed="false"><code>inw</code> Inland NW</button>
+                <button type="button" class="scope-btn" data-scope="bc" aria-pressed="false"><code>bc</code> B.C.</button>
+                <button type="button" class="scope-btn" data-scope="pnw" aria-pressed="false"><code>pnw</code> Whole PNW</button>
+                <button type="button" class="scope-btn" data-scope="" aria-pressed="false">No region</button>
+            </div>
+            <p class="scope-result" id="scope-result" aria-live="polite">
+              <strong>1 of 15</strong> example repeaters would forward it: Seattle.
+            </p>
+          </div>
+          <div class="scope-map">
+            <svg viewBox="0 0 640 420" role="img" aria-label="Example repeaters across the Pacific Northwest. Repeaters that would forward the message are highlighted.">
+                <g class="scope-land" aria-hidden="true">
+                  <path d="M646 47L127.4 47L125.9 45.8L123.6 46.3L122.1 45.8L121 44.8L121.4 42.5L119.3 42.1L112.8 44.1L112 44.8L112.8 46.9L109.8 47L108.8 44.9L106.9 43.5L111.6 40.3L112.4 38.8L108.1 40.6L103.4 39.9L104.1 39L104.1 36L107.3 36.5L102.3 33.7L101.7 32.4L106.9 32.1L106 31.1L106.4 30.7L108.8 31.7L112.4 31.4L116.5 32.1L120.1 29.3L121.9 24.7L121.7 23.3L120.8 23L120.6 25.7L117.6 29.8L113.3 30.7L102.6 28.8L100.4 29.3L99.3 27.5L101.7 25.3L101.3 19.5L103.2 15.8L102.6 15.3L103.8 14.5L103.4 13L106.4 10.7L105.6 10.1L101.5 12.5L101.1 16L97.4 16.5L95.9 17.9L94.6 17.7L88.4 20.4L89.9 24.1L89.3 25.2L86.7 26.5L73.8 22.5L68.4 21.9L66.7 20.3L64.2 19.6L59 13.2L59.2 11.5L62.2 8.2L65.5 8.1L69.3 11.8L71 13.8L72.7 19.3L74 20.5L75.3 18.7L74.4 16.8L74.9 15.1L83.7 12.8L85.8 11.7L86.7 10.1L80 12.6L72.5 13.1L71.7 11.2L66.7 7.5L65.9 6.1L68.2 3.7L68.5 -0.1L68.2 -1.1L65.4 -2.3L64.6 -3.5L65.7 -5.6L67.4 -6L63.1 -6L62.4 -3.8L63.5 -0.9L67 1.6L65.7 3.7L62.4 4.6L61.8 1.9L60.7 0.9L61.2 -1L60.5 -1.3L58.6 1.6L59.9 3.1L58.1 3.6L58.2 4.7L54.7 6L48.1 6.5L48.5 7.7L47.8 8L45.5 6.5L41.4 6.8L35.8 5.4L34.8 2.9L28.6 -1L24.3 -2.8L20.8 -6L24.6 -6L26.8 -4.4L26 -6L646 -6L646 47ZM95.3 58.4L94.6 59.3L90.6 58.8L92.1 60.7L88.6 61.4L86 59.3L86.7 57L84.7 54.5L86 53.8L83.9 51.9L83.5 49.1L84.3 50.3L92 54.8L89 53.8L88.6 54.7L95.3 58.4ZM80.5 44.9L78.1 42.4L78.1 41L78.7 41.1L86 47.9L95.5 51.5L97.8 52L98.1 52.8L97.4 53.7L95.3 53.9L86.9 49.7L80.5 44.9ZM77 38.4L77.9 38.5L78.3 39.6L75.5 40L70.6 38.8L69.3 37.7L69.5 36.5L71.2 36.3L77 38.4ZM97.2 27.3L95.7 28.9L92.9 29.2L92.1 28.6L92.7 26.9L95.1 25.3L97.6 24.9L98.1 25.2L97.2 27.3ZM50.4 20.8L53.6 22.6L52.8 23.5L45.9 22.7L43.6 21.8L44 21.2L42.7 20.3L44 19.5L50.4 20.8ZM91 23.6L90.6 21.9L91.4 21.1L90.8 20.3L92.7 19.1L95.9 18.9L97.8 21.5L96.6 23.7L95 23.9L95.3 23.1L94.2 22.4L91 23.6ZM25.6 20.9L26.6 21.6L23.6 21.4L18.7 17.8L19.5 15.4L25.6 20.9ZM56.7 11.5L55.4 12.6L53.9 12.4L51.7 10.1L55.4 7.5L57.1 7.9L57.7 6.8L61.4 6.5L58.6 8.2L56.7 11.5ZM27.9 7.9L28.3 5.1L30.1 5.2L33.1 7.5L44.4 10.2L48.3 14.7L54.9 19.2L56 20.8L53.9 20.9L42.7 15.4L39.7 14.9L37.8 11.8L27.9 7.9ZM97.8 72.8L99.8 75.2L98.7 77.1L95.9 77.8L91.8 75.5L89.5 78.2L87.8 78.8L87.5 80.1L85.6 81.5L85.8 82.3L83.5 82.4L83.5 81.5L80.5 82.2L76.2 80.3L68.2 79.5L39.7 71.3L42.1 69.4L41.6 69.2L39.3 69.1L37.1 70.5L27.9 68.8L20 65L4.7 60.3L0.7 57L6.4 53.1L9.7 52.3L9.7 50.4L11.2 49L14.6 48.1L18.3 45.6L21.9 38.8L20.4 33.9L19.3 35L19.7 39.4L17.2 42.8L16.3 46L12.2 47.3L8 47L6 47.7L2.8 46.8L-1.1 49L-6 48.4L-6 47.1L-3.2 45.6L-6 45L-6 -6L-1.1 -6L1.1 -1.3L16.5 9.1L17.2 10.6L16.8 11.6L11.8 11.1L11.6 12L12.5 12.4L15.2 14.5L18.9 19.8L20.4 20.4L20.8 21.7L22.3 22.8L24.7 22.5L28.3 23.9L29.2 25.3L34.1 27.1L43.6 28.2L51.5 30.7L53.4 30.3L56.7 32.1L53.9 32.6L53.2 33.2L53.9 33.5L62 33.9L64.8 34.8L65.2 35.8L64.2 36.2L66.1 39.2L71.4 39.9L75.1 44.5L75.3 45.2L74.2 45.6L74.7 47.3L72.1 46L71 46.7L84.3 55.9L83.2 57.2L84.8 57.4L84.7 59.8L82.4 58.9L80.5 59.5L86.9 63L86.3 65.5L87.7 67.6L86.5 70.5L89.9 68.7L89.5 65.5L91.8 64.8L89.9 63L92.7 62.7L93.6 63.1L94.2 66.4L97.8 72.8ZM99.5 56.4L101.3 57.5L101.9 59L104.7 59.3L104.7 60.3L101.9 60.3L98.5 58.9L97.8 56.4L99.5 56.4ZM109.8 58.7L106.2 58.9L103.9 57.8L103.9 56.6L102.8 55.9L102.8 55.4L103.9 55.5L107.1 56.9L111.6 57.3L112.2 57.8L109.8 58.7Z" />
+                  <path d="M51.3 409.7L140.4 409.2L216.6 410L270.6 409.9L270.6 426L55 426L54 423.1L52.3 423.3L49.1 420.9L51 417.6L51.9 412.7L51.3 409.7Z" />
+                  <path d="M476.2 46.6L646 46.7L646 281L643.4 284L644.5 286.4L642.8 287.3L640.8 285.4L634.6 282.5L633.5 280.2L634.4 278.7L630.5 275.1L632.2 272.9L627.9 265.8L621.9 263.2L617 265.2L616.3 263.4L611.1 261.1L609 256.7L611.6 256.2L612 253.7L611.3 251L607.7 249.3L608.1 248.1L604.9 247.4L603.6 244.2L599.1 240.9L598.9 239.4L596.3 237L596.7 233.8L595.2 233L594.1 230.5L595.2 229.1L595 227.1L591.5 227.1L592.8 222.8L590 221.7L587.7 221.8L588.1 220.7L586.2 218.7L583.4 217.5L581.7 218.1L582.1 220L579.3 221.5L575.8 225.2L572.2 226.3L569.8 225.8L569.2 228.4L564.7 230.2L563.8 228.6L561.2 227.7L558.8 225L554.1 225L554.9 222.6L553.4 221L556.7 219.4L556.9 217.2L553.4 213.9L556.7 210L561.4 209.9L562.7 208L560.3 205.6L561.4 203.4L557.8 202.2L557.1 199.8L558.8 197.2L555.6 195.7L556 193.5L559.5 193.2L559.3 189.7L558.2 188.4L560.6 187.3L560.8 182.1L563.3 179.2L561.9 176.2L564.2 176L566.1 170.6L565.5 168L564 167.5L559.1 168.5L558.4 169.5L550.7 169L549.2 167.3L550.4 165.6L549.1 164.2L546.4 163.8L545.7 165.2L542.9 166.1L541.8 165.3L542.9 162.9L536.5 160.3L533.6 157.7L534.3 154.5L530.6 151.8L528.1 151.9L527 149.2L523.5 145.6L520.3 143.2L518.1 142.6L517.1 140.9L515.1 140.6L515.4 138.9L513.8 137.1L509.3 136.7L503.3 134.6L502 132.2L493.2 128.4L491.2 128.5L493.4 126.9L497.5 126.5L498.1 125.5L495.1 125.2L494.2 122.7L492.1 122.4L492.5 120.9L494.9 119.5L492.7 117.1L493 114.2L490.6 113.2L489.3 111.1L487.8 111.4L486.3 107.4L483.5 106.5L476.2 99.7L476.2 46.6Z" />
+                  <path d="M85.9 188.8L89.8 188.3L92.2 190.3L92.1 192.8L95.2 194.7L99.9 194.7L105.9 192.4L108.5 192.6L119.5 197.9L120.8 200.6L124.2 204.2L124.4 206.8L125.7 209.1L125.1 212.1L127 216L126.2 217.8L126.8 220L133 222.4L143.6 224.9L146.8 224.2L149.2 225.7L152.6 225.9L156.9 224.1L161.2 223.8L171.2 220.1L173.5 218.1L176.3 217.4L180.2 218.1L190.9 216.4L197.6 218.1L200.9 217.5L207.3 219.3L209 222.6L211.6 222.4L215.1 220.2L221.5 220L223.9 220.8L226 219.2L234.7 217L237.5 215.4L241.5 215.8L245.4 218.1L259.6 216.4L261.6 214.6L272.3 211.3L287.8 209.7L290.2 207.1L292.8 206.1L297.3 207.1L309.3 205.3L316 205.7L321.2 203.8L323.3 202.2L431 202.4L434 207.2L439.1 211.8L442.4 211.5L444.3 213.6L447.8 213.7L450.8 215.9L450.8 218.2L453.3 220.4L454.6 222.8L450.1 227.6L449.9 230.1L448 231.1L443.5 237.8L443.7 239.4L442 241.6L440.7 246.8L434.6 252.9L434 255.2L435.3 257.8L433.6 260.8L430.3 264.2L430.3 265.1L424.3 267.3L418.3 278.7L415 280.8L415.5 283.8L414 285.4L416.8 288.5L415.3 291L417.8 292.5L421.3 291.4L424.3 294L428 293.5L428.4 295.9L431.8 296.6L432 298L430.1 300.8L427.9 301.5L428 303.4L430.1 304.8L429.9 306.7L427.7 310.3L427.7 312.7L425.6 313.2L425.2 315.9L425.2 409.6L216.6 410L106.8 409.1L51.3 409.7L44.6 404.8L43.3 401.7L43.7 400.3L41.1 396.7L41.4 395.2L40.1 392.4L39.8 386.8L42.2 380.3L40.9 375.5L37.7 371.6L35.7 371.5L33.6 366.1L38.6 357.8L39.8 351.8L42.6 343.8L41.4 341.9L46.1 337.6L49.1 331.8L51.9 323.2L54.7 310.6L56.4 291.8L58.3 283L59.4 271.8L59.4 267.7L58.4 265.9L63.7 246.5L64.4 239.6L63.9 236.6L64.4 231.8L63.7 228.7L64.6 227.6L65.5 219.8L65.4 216.4L63.3 214.6L64.4 210.7L64 207L62.7 205L65.7 203.4L65.9 198.5L62.4 189.9L67.4 193.4L70 194.1L69.5 192.4L75.1 191.2L77.1 192.4L79.4 191L82.2 191L85.9 188.8Z" />
+                  <path d="M580.6 410L646 409.7L646 426L580.6 426L580.6 410Z" />
+                  <path d="M139.1 131.8L139.9 127.1L141.7 123.9L144 126.2L143.6 128.8L147.2 130.2L143.8 131.4L142.9 132.6L139.5 133.1L139.1 131.8ZM126.4 86.7L131.5 80.1L131.8 77.7L134.8 77.2L136.1 78L136.1 80.2L139.7 81.9L140.2 83.1L137.4 83.9L134.3 83.2L134.1 84.5L131.7 86.1L129 86.4L129.6 87.4L133.9 87L135.9 88.9L137.4 92.6L136.7 93.2L138.6 97.7L140.1 96.5L139.1 93.5L141 93.6L144 96.2L147 96.7L148.3 100.9L146.8 103.5L144.2 102.9L141.9 99.1L138 100.2L138.4 98.9L134.8 96.9L135.4 92.8L134.5 90.3L131.1 90.5L130.5 89.1L126.4 86.7ZM103.8 67.6L105.1 66.3L108.9 66.2L109.2 67.5L112 69L115.2 69.4L111.9 66.3L118.8 61.5L121 61.6L127.9 64.2L124.4 66.4L126.4 69.3L126 72.1L124 73.2L124.7 76.3L121 76.8L118.2 74.6L116.5 75.1L112.4 74.6L106.6 71.9L105.5 68.5L103.8 67.6ZM425.1 46.7L424.7 181.2L423.4 183.3L427.1 186.7L428.6 189.1L428.6 191.9L430.8 193.7L427.7 197.8L429 198.3L431 202.4L323.3 202.2L321.2 203.8L316 205.7L309.3 205.3L297.3 207.1L292.8 206.1L290.2 207.1L287.8 209.7L272.3 211.3L261.6 214.6L259.6 216.4L245.4 218.1L241.5 215.8L237.5 215.4L234.7 217L226 219.2L223.9 220.8L221.5 220L215.1 220.2L211.6 222.4L209 222.6L207.3 219.3L200.9 217.5L197.6 218.1L194.4 217.7L190.9 216.4L180.2 218.1L176.3 217.4L173.5 218.1L171.2 220.1L161.2 223.8L156.9 224.1L152.6 225.9L149.2 225.7L146.8 224.2L143.6 224.9L133 222.4L126.8 220L126.2 217.8L127 216L125.1 212.1L125.7 209.1L124.4 206.8L124.2 204.2L120.8 200.6L119.5 197.9L108.5 192.6L105.9 192.4L99.9 194.7L95.2 194.7L92.1 192.8L92.2 190.3L89.8 188.3L79.5 188.4L79 186.9L76.7 186.6L74.9 188L72.4 187.5L68.9 189.8L67.2 189.5L63.3 186.2L61.4 185.8L60.1 187.9L58.3 188.4L59.6 176.7L58.8 169.3L61.2 172L60.9 176.5L61.6 182.6L64.8 182.6L65 180.9L63.1 179.1L63.1 176.4L65.4 178.1L68 174.4L64.4 169.2L71.1 165L68 163.3L66.8 164.5L63.5 164.6L64.2 165.7L61.2 165.5L57.5 163.5L55.3 155.3L56.8 154.9L57.9 157.2L59.9 155.9L69.6 153L67.8 151.8L61.4 150.8L61.1 148.8L56 148.2L54.5 149.3L56 153.3L53 154.2L53.6 152.5L52.8 143.3L50.2 135.5L45.7 131.9L43.1 119.3L40.3 112.1L37.7 110.5L37 108L29.9 104.3L26.1 94.9L26.3 92.6L24.3 90.1L26.5 87.5L28.2 81.3L24.6 79.3L25.2 78.3L28.4 78.3L41.8 83.6L48.4 85.3L49.5 84.8L57.1 87.3L56.9 88.1L63.5 90L73.9 90.5L77.9 89.9L83.7 91.5L85.3 90.7L87.2 91.5L91.7 91.2L93.9 92.6L101.6 92.5L107.6 89.3L107 90.4L111.1 92.3L112.4 94.3L118.8 93.8L118.2 95.2L120.8 96.1L121 98.7L122.9 98.4L123.4 96.1L120.8 94.6L120.8 92.8L123.1 91.5L127 91.1L127.5 92.5L124.7 94L126.6 96.2L127.9 95.9L128.3 93.8L130.2 93.2L131.7 97.6L128.9 98.1L130.9 100L132.4 103.4L134.8 104.4L133.3 105.5L130.3 105.4L130.7 107.3L127.5 108.9L125.9 113.9L123.2 114.3L125.3 109.3L124.2 108.5L120.6 113L119.9 115.4L116 118.5L108.9 126.6L106.4 131.9L113 132.2L119.1 130.2L119.7 128.5L111.5 131.3L108.3 130.1L116.2 120L121.9 116.7L127.4 115.5L127.9 112.2L130.9 108.9L136.7 105.9L135 101.6L139.1 103.4L141.7 111.7L137.6 111.7L138.2 113.5L140.2 114.1L139.5 116.6L140.8 117.5L140.8 119.8L138.2 121.5L138 123.2L140.8 123.9L138.9 126.1L137.8 129.9L138.6 130.9L136.7 133.4L138 135.6L135.2 139.1L130.2 135.6L131.7 131.4L128.7 133.2L127.5 136L133.1 139.7L131.3 140.4L131.5 142.6L129.4 143.7L126.4 141.7L122.7 137L124.9 135.4L125.1 132.6L123.8 131.5L123.8 133.8L121.6 136.3L122.9 139.5L121.8 141.7L124.2 141.1L126.2 144L131.3 145L133.3 143.3L133.3 141.9L135.8 141.2L139.1 135.3L138.7 133.9L143.4 136.5L145.3 135.4L144.5 133.8L149.6 132.3L149.6 130.1L148.1 127.5L146.6 127L147.7 125.4L145.8 123.6L144.5 120.5L148.6 118.8L144.2 116.2L147.2 112.6L146 108.5L148.8 106.5L150.5 101.2L154.6 100L154.4 97L151.8 95.9L147.5 92.1L147.7 88.8L145.8 86.6L143 86.5L143.6 87.5L141.6 88.8L143.4 91.8L146.8 94L147 95.5L142.1 91.8L139.9 91.6L138.6 89L138.9 85.6L142.3 84.5L145.3 85.5L147.2 83.6L145.3 81.6L140.1 79.6L137.6 77.5L137.8 75.7L132.4 77.2L131.1 75.7L131.8 73.7L129.4 74.5L130 72.7L134.5 71.5L136.9 72.2L138.6 74.3L142.1 74L140.2 69.2L143.4 68.9L144.4 67.4L140.4 64.5L139.5 61.6L141 59.6L138.6 58.3L135.4 58.5L133.3 60.4L135 62.3L131.5 60.5L133 58L131.1 56.9L129.4 57.5L129.2 54.6L125.3 52.2L127.4 51.3L126.4 49.7L124 48.9L127 46.5L425.1 46.7Z" />
+                  <path d="M431 202.4L429 198.3L427.7 197.8L430.8 193.7L428.6 191.9L428.6 189.1L427.1 186.7L423.4 183.3L424.7 181.2L425.1 46.7L476.2 46.6L476.2 99.7L483.5 106.5L486.3 107.4L487.8 111.4L489.3 111.1L490.6 113.2L493 114.2L492.7 117.1L494.9 119.5L492.5 120.9L492.1 122.4L494.2 122.7L495.1 125.2L498.1 125.5L497.5 126.5L493.4 126.9L491.2 128.5L493.2 128.4L502 132.2L503.3 134.6L509.3 136.7L513.8 137.1L515.4 138.9L515.1 140.6L517.1 140.9L518.1 142.6L520.3 143.2L523.5 145.6L527 149.2L528.1 151.9L530.6 151.8L534.3 154.5L533.6 157.7L536.5 160.3L542.9 162.9L541.8 165.3L542.9 166.1L545.7 165.2L546.4 163.8L549.1 164.2L550.4 165.6L549.2 167.3L550.7 169L558.4 169.5L559.1 168.5L564 167.5L565.5 168L566.1 170.6L564.2 176L561.9 176.2L563.3 179.2L560.8 182.1L560.6 187.3L558.2 188.4L559.3 189.7L559.5 193.2L556 193.5L555.6 195.7L558.8 197.2L557.1 199.8L557.8 202.2L561.4 203.4L560.3 205.6L562.7 208L561.4 209.9L556.7 210L553.4 213.9L556.9 217.2L556.7 219.4L553.4 221L554.9 222.6L554.1 225L558.8 225L561.2 227.7L563.8 228.6L564.7 230.2L569.2 228.4L569.8 225.8L572.2 226.3L575.8 225.2L579.3 221.5L582.1 220L581.7 218.1L583.4 217.5L586.2 218.7L588.1 220.7L587.7 221.8L590 221.7L592.8 222.8L591.5 227.1L595 227.1L595.2 229.1L594.1 230.5L595.2 233L596.7 233.8L596.3 237L598.9 239.4L599.1 240.9L603.6 244.2L604.9 247.4L608.1 248.1L607.7 249.3L611.3 251L612 253.7L611.6 256.2L609 256.7L611.1 261.1L616.3 263.4L617 265.2L621.9 263.2L627.9 265.8L632.2 272.9L630.5 275.1L634.4 278.7L633.5 280.2L634.6 282.5L637.4 284.3L640.8 285.4L642.8 287.3L644.5 286.4L643.4 284L646 281L646 409.7L592 410.2L540.8 409.5L425.2 409.6L425.2 315.9L425.6 313.2L427.7 312.7L427.7 310.3L429.9 306.7L430.1 304.8L428 303.4L427.9 301.5L430.1 300.8L432 298L431.8 296.6L428.4 295.9L428 293.5L424.3 294L421.3 291.4L417.8 292.5L415.3 291L416.8 288.5L414 285.4L415.5 283.8L415 280.8L418.3 278.7L424.3 267.3L430.3 265.1L430.3 264.2L433.6 260.8L435.3 257.8L434 255.2L434.6 252.9L440.7 246.8L442 241.6L443.7 239.4L443.5 237.8L448 231.1L449.9 230.1L450.1 227.6L454.6 222.8L453.3 220.4L450.8 218.2L450.8 215.9L447.8 213.7L444.3 213.6L442.4 211.5L439.1 211.8L434 207.2L431 202.4Z" />
+                  <path d="M270.6 409.9L514.3 409.8L580.6 410L580.6 426L270.6 426L270.6 409.9Z" />
+                </g>
+                <g class="scope-node" data-tags="west pnw bc swbc"><circle cx="109" cy="34" r="7" /><text x="122" y="39" text-anchor="start">Vancouver BC</text></g>
+                <g class="scope-node" data-tags="west pnw bc vanisle southisland"><circle cx="95" cy="75" r="7" /><text x="82" y="80" text-anchor="end">Victoria</text></g>
+                <g class="scope-node" data-tags="west pnw wa w-wa bli"><circle cx="142" cy="60" r="7" /><text x="155" y="65" text-anchor="start">Bellingham</text></g>
+                <g class="scope-node" data-tags="west pnw wa w-wa sea"><circle cx="149" cy="119" r="7" /><text x="162" y="124" text-anchor="start">Seattle</text></g>
+                <g class="scope-node" data-tags="west pnw wa w-wa oly"><circle cx="120" cy="148" r="7" /><text x="107" y="153" text-anchor="end">Olympia</text></g>
+                <g class="scope-node" data-tags="west pnw wa c-wa ykm"><circle cx="245" cy="171" r="7" /><text x="258" y="176" text-anchor="start">Yakima</text></g>
+                <g class="scope-node" data-tags="west pnw wa e-wa geg inw"><circle cx="404" cy="116" r="7" /><text x="391" y="121" text-anchor="end">Spokane</text></g>
+                <g class="scope-node" data-tags="west pnw id cda inw"><circle cx="438" cy="115" r="7" /><text x="451" y="120" text-anchor="start">Coeur d'Alene</text></g>
+                <g class="scope-node" data-tags="west pnw mt fca"><circle cx="567" cy="88" r="7" /><text x="567" y="74" text-anchor="middle">Kalispell</text></g>
+                <g class="scope-node" data-tags="west pnw or pdx"><circle cx="131" cy="227" r="7" /><text x="144" y="232" text-anchor="start">Portland</text></g>
+                <g class="scope-node" data-tags="west pnw or wv sle"><circle cx="113" cy="257" r="7" /><text x="100" y="262" text-anchor="end">Salem</text></g>
+                <g class="scope-node" data-tags="west pnw or wv eug"><circle cx="110" cy="303" r="7" /><text x="123" y="308" text-anchor="start">Eugene</text></g>
+                <g class="scope-node" data-tags="west pnw or c-or bend"><circle cx="202" cy="303" r="7" /><text x="215" y="308" text-anchor="start">Bend</text></g>
+                <g class="scope-node" data-tags="west pnw or s-or mfr"><circle cx="121" cy="393" r="7" /><text x="134" y="398" text-anchor="start">Medford</text></g>
+                <g class="scope-node" data-tags="west pnw id boi"><circle cx="468" cy="326" r="7" /><text x="468" y="312" text-anchor="middle">Boise</text></g>
+            </svg>
+          </div>
+        </div>
+        <p class="embed-note">Example cities only, not live repeaters.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How the Tags Fit Together</h2>
+        <p class="section-intro">
+          Think of a mailing address. Each tag covers a smaller area than the one before it, and a
+          Seattle repeater carries all five:
+        </p>
+        <ol class="region-chain">
+          <li><code>west</code><span>Entire mesh</span></li>
+          <li><code>pnw</code><span>Pacific Northwest</span></li>
+          <li><code>wa</code><span>Washington</span></li>
+          <li><code>w-wa</code><span>Western Washington</span></li>
+          <li><code>sea</code><span>Seattle area</span></li>
+        </ol>
+        <div class="callout">
+          <strong>A repeater has to carry every tag it should forward.</strong> Carrying
+          <code>wa</code> does not include <code>sea</code>. That is why setup adds the whole chain,
+          even on a small home repeater.
+        </div>
+        <div class="grid-3" style="margin-top: 1.5rem;">
+          <article class="card">
+            <h3>Nobody Gets Cut Off</h3>
+            <p>
+              Adding regions does not block messages sent without one. They keep flooding as before,
+              unless a repeater owner turns that off.
+            </p>
+          </article>
+          <article class="card">
+            <h3>No Extra Cost for Long Names</h3>
+            <p>
+              The name itself is never sent with a message. The radio sends a small code made from it,
+              so tags must be spelled exactly the same everywhere.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Some Communities Cross Borders</h3>
+            <p>
+              <code>pdx</code> covers both sides of the Columbia, and <code>inw</code> links Spokane
+              with Coeur d'Alene. Those repeaters carry the community tag along with their state tags.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="use-in-app">
+      <div class="container">
+        <h2>Use Regions in the App</h2>
+        <p class="section-intro">
+          On a phone or companion node, you do not add region tags to your device. You choose how far
+          each channel should reach.
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>1. See What Is Near You</h3>
+            <p>
+              On the main screen, tap the <strong>&#8942;</strong> menu, then
+              <strong>Tools</strong> and <strong>Discover Regions</strong>. The app lists the tags
+              carried by repeaters it can hear.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Set the Channel's Scope</h3>
+            <p>
+              Open the channel, tap its <strong>&#8942;</strong> menu, and choose
+              <strong>Set Region Scope</strong>. Type the tag. You can change or remove it any time.
+            </p>
+          </article>
+        </div>
+        <h3 class="sub-head">Which Scope Should I Pick?</h3>
+        <div class="tag-scroll">
+          <table class="tag-table">
+            <thead><tr><th scope="col">Scope</th><th scope="col">Reaches</th><th scope="col">Good for</th></tr></thead>
+            <tbody>
+              <tr><td><code>sea</code> <code>pdx</code> <code>mmv</code></td><td>One local area</td><td>Everyday chat. Start here.</td></tr>
+              <tr><td><code>wa</code> <code>or</code> <code>bc</code></td><td>One state or province</td><td>Talking between cities</td></tr>
+              <tr><td><code>pnw</code></td><td>Pacific Northwest</td><td>Region-wide nets and emergencies</td></tr>
+              <tr><td><code>west</code></td><td>Entire mesh</td><td>Mesh-wide announcements only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="repeaters">
+      <div class="container">
+        <h2>Set Up a Repeater</h2>
+        <p class="section-intro">
+          The <a class="text-link" href="region-config.html">Region Config</a> tool writes these
+          commands for your location. This is what a Seattle repeater looks like on firmware 1.15:
+        </p>
+        <div class="cmd-block">
+          <button type="button" class="btn btn-secondary btn-sm cmd-copy" id="copy-cmds">Copy example</button>
+          <pre id="region-cmds">region put west
+region put pnw west
+region put wa pnw
+region put w-wa wa
+region put sea w-wa
+region default sea
+region save</pre>
+        </div>
+        <ul class="step-list">
+          <li><strong>Firmware:</strong> Regions need 1.10.0 or newer, and 1.15.0 or newer is recommended. On 1.14 you also have to run <code>region allowf</code> for each tag. The tool handles that for you.</li>
+          <li><strong>Default region:</strong> This only limits your repeater's own adverts. It does not change what it forwards. Use your local tag, or a wider one for a mountaintop site.</li>
+          <li><strong>Check it:</strong> Run <strong>Discover Regions</strong> in the app and look for your tags.</li>
+        </ul>
+        <div class="callout">
+          <strong>Do not run <code>region denyf *</code> yet.</strong> It makes your repeater drop
+          every flood message sent without a region, which cuts off neighbors who have not set theirs
+          up. Only turn it on once your local group agrees on a date. To undo it, run
+          <code>region allowf *</code> and then <code>region save</code>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="find-your-tag">
+      <div class="container">
+        <h2>Find Your Tag</h2>
+        <p class="section-intro">
+          Search for your city, or open your state or province. The last column lists every tag a
+          repeater there should carry.
+        </p>
+        <label class="sr-label" for="tag-search">Search by city, area or tag</label>
+        <input type="search" class="tag-search" id="tag-search" placeholder="Salem, Spokane, pdx..." autocomplete="off" />
+        <p class="embed-note" id="tag-status" role="status"></p>
+        <div id="tag-groups">
+          <details class="tag-group">
+            <summary>Wide scopes <span class="tag-count">2</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>west</code></td><td>Entire mesh</td><td><span class="tag-chain"><code>west</code></span></td></tr>
+                <tr><td><code>pnw</code></td><td>Pacific Northwest</td><td><span class="tag-chain"><code>west</code> <code>pnw</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>Cross-border communities <span class="tag-count">2</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>inw</code></td><td>Inland Northwest</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>inw</code></span></td></tr>
+                <tr><td><code>palouse</code></td><td>Palouse</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>palouse</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>Washington <span class="tag-count">23</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>wa</code></td><td>Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code></span></td></tr>
+                <tr><td><code>w-wa</code></td><td>Western Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code></span></td></tr>
+                <tr><td><code>sw-wa</code></td><td>Southwest Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>sw-wa</code></span></td></tr>
+                <tr><td><code>c-wa</code></td><td>Central Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>c-wa</code></span></td></tr>
+                <tr><td><code>e-wa</code></td><td>Eastern Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>e-wa</code></span></td></tr>
+                <tr><td><code>se-wa</code></td><td>Southeastern Washington</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>se-wa</code></span></td></tr>
+                <tr><td><code>sea</code></td><td>Seattle / Tacoma / Bellevue</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>sea</code></span></td></tr>
+                <tr><td><code>oly</code></td><td>Olympia / Lacey / Tumwater</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>oly</code></span></td></tr>
+                <tr><td><code>kit</code></td><td>Kitsap / Bremerton</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>kit</code></span></td></tr>
+                <tr><td><code>grh</code></td><td>Grays Harbor / WA Coast</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>grh</code></span></td></tr>
+                <tr><td><code>bvs</code></td><td>Skagit Valley</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>bvs</code></span></td></tr>
+                <tr><td><code>bli</code></td><td>Bellingham / Whatcom</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>w-wa</code> <code>bli</code></span></td></tr>
+                <tr><td><code>cls</code></td><td>Centralia / Chehalis</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>sw-wa</code> <code>cls</code></span></td></tr>
+                <tr><td><code>kls</code></td><td>Kelso / Longview</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>sw-wa</code> <code>kls</code></span></td></tr>
+                <tr><td><code>ykm</code></td><td>Yakima</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>c-wa</code> <code>ykm</code></span></td></tr>
+                <tr><td><code>eat</code></td><td>Wenatchee</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>c-wa</code> <code>eat</code></span></td></tr>
+                <tr><td><code>eln</code></td><td>Ellensburg</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>c-wa</code> <code>eln</code></span></td></tr>
+                <tr><td><code>eph</code></td><td>Ephrata</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>c-wa</code> <code>eph</code></span></td></tr>
+                <tr><td><code>geg</code></td><td>Spokane</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>e-wa</code> <code>geg</code></span><span class="tag-also">Also add inw</span></td></tr>
+                <tr><td><code>wsu</code></td><td>WSU Pullman campus</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>e-wa</code> <code>wsu</code></span></td></tr>
+                <tr><td><code>alw</code></td><td>Walla Walla</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>se-wa</code> <code>alw</code></span></td></tr>
+                <tr><td><code>puw</code></td><td>Pullman</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>se-wa</code> <code>puw</code></span><span class="tag-also">Also add palouse and e-wa</span></td></tr>
+                <tr><td><code>psc</code></td><td>Tri-Cities (Pasco / Kennewick / Richland)</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>wa</code> <code>se-wa</code> <code>psc</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>Oregon <span class="tag-count">20</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>or</code></td><td>Oregon</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code></span></td></tr>
+                <tr><td><code>wv</code></td><td>Willamette Valley</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>wv</code></span></td></tr>
+                <tr><td><code>s-or</code></td><td>Southern Oregon</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>s-or</code></span></td></tr>
+                <tr><td><code>coast-or</code></td><td>Oregon Coast</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>coast-or</code></span></td></tr>
+                <tr><td><code>c-or</code></td><td>Central Oregon</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>c-or</code></span></td></tr>
+                <tr><td><code>pdx</code></td><td>Portland Metro</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>pdx</code></span><span class="tag-also">On the Washington side, also add wa and sw-wa</span></td></tr>
+                <tr><td><code>mmv</code></td><td>McMinnville / Yamhill</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>wv</code> <code>mmv</code></span></td></tr>
+                <tr><td><code>sle</code></td><td>Salem / Keizer</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>wv</code> <code>sle</code></span></td></tr>
+                <tr><td><code>cvo</code></td><td>Corvallis / Albany</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>wv</code> <code>cvo</code></span></td></tr>
+                <tr><td><code>eug</code></td><td>Eugene / Springfield</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>wv</code> <code>eug</code></span></td></tr>
+                <tr><td><code>mfr</code></td><td>Medford / Ashland</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>s-or</code> <code>mfr</code></span></td></tr>
+                <tr><td><code>rbg</code></td><td>Roseburg</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>s-or</code> <code>rbg</code></span></td></tr>
+                <tr><td><code>lmt</code></td><td>Klamath Falls</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>s-or</code> <code>lmt</code></span></td></tr>
+                <tr><td><code>onp</code></td><td>Newport / Lincoln City</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>coast-or</code> <code>onp</code></span></td></tr>
+                <tr><td><code>ast</code></td><td>Astoria / Seaside</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>coast-or</code> <code>ast</code></span></td></tr>
+                <tr><td><code>otk</code></td><td>Tillamook</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>coast-or</code> <code>otk</code></span></td></tr>
+                <tr><td><code>oth</code></td><td>North Bend / Coos Bay</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>coast-or</code> <code>oth</code></span></td></tr>
+                <tr><td><code>bend</code></td><td>Bend / Redmond</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>c-or</code> <code>bend</code></span></td></tr>
+                <tr><td><code>pdt</code></td><td>Pendleton</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>c-or</code> <code>pdt</code></span></td></tr>
+                <tr><td><code>bke</code></td><td>Baker City</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>or</code> <code>c-or</code> <code>bke</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>British Columbia <span class="tag-count">5</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>bc</code></td><td>British Columbia</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>bc</code></span></td></tr>
+                <tr><td><code>swbc</code></td><td>Southwest BC / Lower Mainland</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>bc</code> <code>swbc</code></span></td></tr>
+                <tr><td><code>vanisle</code></td><td>Vancouver Island</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>bc</code> <code>vanisle</code></span></td></tr>
+                <tr><td><code>southisland</code></td><td>South Vancouver Island / Victoria</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>bc</code> <code>vanisle</code> <code>southisland</code></span></td></tr>
+                <tr><td><code>salishmesh</code></td><td>Salish Sea / Gulf Islands</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>bc</code> <code>salishmesh</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>Idaho <span class="tag-count">6</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>id</code></td><td>Idaho</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code></span></td></tr>
+                <tr><td><code>n-id</code></td><td>Northern Idaho</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code> <code>n-id</code></span></td></tr>
+                <tr><td><code>lws</code></td><td>Lewiston / Moscow / Clearwater</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code> <code>n-id</code> <code>lws</code></span><span class="tag-also">Also add palouse</span></td></tr>
+                <tr><td><code>uofi</code></td><td>University of Idaho, Moscow campus</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code> <code>n-id</code> <code>uofi</code></span></td></tr>
+                <tr><td><code>boi</code></td><td>Boise</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code> <code>boi</code></span></td></tr>
+                <tr><td><code>cda</code></td><td>Coeur d'Alene / N. Idaho</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>id</code> <code>cda</code></span><span class="tag-also">Also add inw</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <details class="tag-group">
+            <summary>Montana <span class="tag-count">2</span></summary>
+            <div class="tag-scroll">
+              <table class="tag-table">
+                <thead><tr><th scope="col">Tag</th><th scope="col">Area</th><th scope="col">Tags to carry</th></tr></thead>
+                <tbody>
+                <tr><td><code>mt</code></td><td>Montana</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>mt</code></span></td></tr>
+                <tr><td><code>fca</code></td><td>Flathead Valley / Kalispell</td><td><span class="tag-chain"><code>west</code> <code>pnw</code> <code>mt</code> <code>fca</code></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Where This Comes From</h2>
+        <p class="section-intro">
+          The tag list is the community region plan kept by agessaman on GitHub, with input from
+          people across the PNW mesh. This page follows the September 2026 version. If the two ever
+          disagree, go with the plan.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="region-config.html">Open Region Config</a>
+          <a class="btn btn-secondary" href="https://gessaman.com/meshcore/regions/" target="_blank" rel="noopener noreferrer">Read the Full Plan</a>
+          <a class="btn btn-secondary" href="https://gessaman.com/meshcore/regions/map/" target="_blank" rel="noopener noreferrer">Zone Map</a>
+          <a class="btn btn-secondary" href="https://github.com/agessaman/meshcore-regions" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap" style="align-items: center;">
+      <span>Evergreen Mesh &copy; <span id="copyright-year"></span></span>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="mailto:km7dkx@gmail.com">Contact Webmaster</a>
+        <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
+          <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
+          Join Our Discord
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+      root.setAttribute("data-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      if (isLight) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        root.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const primaryNav = document.getElementById("primary-nav");
+
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = primaryNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.innerHTML = isOpen ? "&times;" : "&#9776;";
+      });
+    }
+  </script>
+  <script src="assets/node-count.js?v=1" defer></script>
+  <script src="assets/nav-menu.js?v=1" defer></script>
+  <script src="assets/regions.js?v=1" defer></script>
+</body>
+</html>

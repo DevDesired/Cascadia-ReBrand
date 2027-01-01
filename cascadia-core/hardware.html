@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#34d399" />
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +35,13 @@
             <li><a href="getting-started.html">Getting Started</a></li>
             <li><a class="active" href="hardware.html">Devices</a></li>
             <li><a href="host-a-node.html">Host a Node</a></li>
+            <li class="nav-drop">
+              <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="regions-menu">Regions <span class="nav-caret" aria-hidden="true"></span></button>
+              <ul class="nav-drop-menu" id="regions-menu">
+                <li><a href="regions.html">Understanding Regions</a></li>
+                <li><a href="region-config.html">Region Config</a></li>
+              </ul>
+            </li>
             <li><a href="map.html">Map &amp; Network</a></li>
             <li><a href="flasher.html">Flasher</a></li>
           </ul>
@@ -254,5 +261,6 @@
     }
   </script>
   <script src="assets/node-count.js?v=1" defer></script>
+  <script src="assets/nav-menu.js?v=1" defer></script>
 </body>
 </html>
