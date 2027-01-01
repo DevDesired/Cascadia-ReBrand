@@ -1,3 +1,4 @@
+import { handleNodeCount } from "./analyzer.js";
 import { handleRepeaters } from "./meshmapper.js";
 
 const COOKIE_NAME = "em_view";
@@ -150,6 +151,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/repeaters") {
       return handleRepeaters(request, env, ctx);
+    }
+    if (url.pathname === "/api/node-count") {
+      return handleNodeCount(request, env, ctx);
     }
 
     const queryView = url.searchParams.get("view");

@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#34d399" />
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <style>
     .flasher-construction {
       position: relative;
@@ -196,6 +196,13 @@
     </div>
   </header>
 
+  <div class="mesh-status">
+    <div class="container mesh-status-wrap">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="node-count">Checking the mesh...</span>
+    </div>
+  </div>
+
   <main>
     <section class="hero">
       <div class="container">
@@ -331,5 +338,6 @@
       });
     }
   </script>
+  <script src="assets/node-count.js?v=1" defer></script>
 </body>
 </html>

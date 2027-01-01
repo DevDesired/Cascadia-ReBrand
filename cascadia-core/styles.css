@@ -144,6 +144,36 @@ pre,
   display: none;
 }
 
+/* Live node count under the header */
+.mesh-status {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mesh-status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 40px;
+}
+
+.mesh-status .status-dot {
+  flex-shrink: 0;
+}
+
+.mesh-status strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-status .status-dot {
+    animation: none;
+  }
+}
+
 /* Hero & Sections */
 .hero {
   padding: 4.5rem 0 3.5rem;

@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#34d399" />
   <link rel="icon" type="image/png" href="assets/EvergreenMeshLogo.png" />
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <link rel="stylesheet" href="assets/vendor/leaflet.css" />
   <link rel="stylesheet" href="assets/mesh-map.css?v=3" />
   <style>
@@ -231,6 +231,13 @@
       </div>
     </div>
   </header>
+
+  <div class="mesh-status">
+    <div class="container mesh-status-wrap">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="node-count">Checking the mesh...</span>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -673,5 +680,6 @@
   </script>
   <script src="assets/vendor/leaflet.js"></script>
   <script src="assets/mesh-map.js?v=4"></script>
+  <script src="assets/node-count.js?v=1" defer></script>
 </body>
 </html>

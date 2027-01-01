@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="Off-grid, decentralized MeshCore text communications across the Pacific Northwest." />
   <meta name="twitter:image" content="https://evergreenmesh.com/assets/EvergreenBig.png" />
   <meta name="theme-color" content="#34d399" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -48,6 +48,13 @@
       </div>
     </div>
   </header>
+
+  <div class="mesh-status">
+    <div class="container mesh-status-wrap">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="node-count">Checking the mesh...</span>
+    </div>
+  </div>
 
   <main>
     <section class="hero">
@@ -149,5 +156,6 @@
       });
     }
   </script>
+  <script src="assets/node-count.js?v=1" defer></script>
 </body>
 </html>

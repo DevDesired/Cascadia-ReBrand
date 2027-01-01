@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://evergreenmesh.com/404.html" />
   <meta property="og:image" content="https://evergreenmesh.com/assets/EvergreenBig.png" />
   <meta name="theme-color" content="#34d399" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <style>
     .error-hero {
       position: relative;
@@ -223,6 +223,13 @@
     </div>
   </header>
 
+  <div class="mesh-status">
+    <div class="container mesh-status-wrap">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="node-count">Checking the mesh...</span>
+    </div>
+  </div>
+
   <main>
     <section class="hero error-hero">
       <div class="map-grid-bg" aria-hidden="true"></div>
@@ -309,5 +316,6 @@
       });
     }
   </script>
+  <script src="assets/node-count.js?v=1" defer></script>
 </body>
 </html>
