@@ -1,5 +1,4 @@
-import { handleNodeCount } from "./analyzer.js";
-import { handleRepeaters } from "./meshmapper.js";
+import { handleNodeCount, handleRepeaters } from "./analyzer.js";
 
 const COOKIE_NAME = "em_view";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;

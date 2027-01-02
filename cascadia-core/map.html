@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="assets/EvergreenMeshLogo.png" />
   <link rel="stylesheet" href="styles.css?v=9" />
   <link rel="stylesheet" href="assets/vendor/leaflet.css" />
-  <link rel="stylesheet" href="assets/mesh-map.css?v=3" />
+  <link rel="stylesheet" href="assets/mesh-map.css?v=4" />
   <style>
     .los-section {
       padding: 0 0 4rem;
@@ -252,9 +252,14 @@
         <span class="eyebrow">Pacific Northwest &middot; 910.525 MHz</span>
         <h1>Map &amp; Network</h1>
         <p id="map-intro">
-          Our interactive live coverage map and regional node directory are currently being dialed
-          in. Check back soon as we bring our Pacific Northwest 910.525 MHz network view online.
+          Every repeater our analyzer has heard that shares its location. Search by name or tap a dot
+          for details. Want live traffic, signal history and more? Open the full analyzer.
         </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://analyzer.evergreenmesh.com" target="_blank" rel="noopener noreferrer">Open the Live Analyzer</a>
+          <a class="btn btn-secondary" href="host-a-node.html">Host a Node</a>
+        </div>
+        <p class="muted mesh-map-wait" id="mesh-map-wait" role="status">Loading the map...</p>
 
         <div class="mesh-map-card" id="mesh-map-card" hidden>
           <div class="mesh-map-bar">
@@ -270,51 +275,12 @@
           <div class="mesh-map-foot">
             <span class="mesh-key">Heard in the last 4 days</span>
             <span class="mesh-key quiet">Not heard in 4 days</span>
-            <span class="mesh-key backbone" id="mesh-key-backbone" hidden>Backbone repeater</span>
             <span class="mesh-key link" id="mesh-key-link" hidden>Neighbor link (tap a dot)</span>
             <span id="mesh-updated"></span>
-            <span>Data from <a href="https://meshmapper.net" target="_blank" rel="noopener noreferrer">MeshMapper</a></span>
+            <span>Data from <a href="https://analyzer.evergreenmesh.com" target="_blank" rel="noopener noreferrer">our own analyzer</a></span>
           </div>
         </div>
 
-        <div class="map-coming-soon">
-          <div class="map-grid-bg"></div>
-          <div class="map-radar-ring ring-1"></div>
-          <div class="map-radar-ring ring-2"></div>
-          <div class="map-radar-ring ring-3"></div>
-          <div class="map-radar-sweep"></div>
-
-          <svg class="map-mesh-lines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="180" y1="104" x2="500" y2="200" />
-            <line x1="810" y1="116" x2="500" y2="200" />
-            <line x1="790" y1="304" x2="500" y2="200" />
-            <line x1="250" y1="304" x2="500" y2="200" />
-            <line x1="180" y1="104" x2="810" y2="116" />
-            <line x1="250" y1="304" x2="790" y2="304" />
-          </svg>
-
-          <span class="mesh-dot dot-1" aria-hidden="true"></span>
-          <span class="mesh-dot dot-2" aria-hidden="true"></span>
-          <span class="mesh-dot dot-3" aria-hidden="true"></span>
-          <span class="mesh-dot dot-4" aria-hidden="true"></span>
-          <span class="mesh-dot dot-center" aria-hidden="true"></span>
-
-          <div class="map-coming-content">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              In Development
-            </div>
-            <h2>Coming Soon</h2>
-            <p>
-              We are working on our own live MeshCore coverage map, and repeater analyzer. Want
-              to help grow the footprint before launch?
-            </p>
-            <div class="btn-row map-cta-row">
-              <a class="btn btn-primary" href="host-a-node.html">Host a Node</a>
-              <a class="btn btn-secondary" href="getting-started.html">Getting Started</a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -686,7 +652,7 @@
     runCheck();
   </script>
   <script src="assets/vendor/leaflet.js"></script>
-  <script src="assets/mesh-map.js?v=4"></script>
+  <script src="assets/mesh-map.js?v=5"></script>
   <script src="assets/node-count.js?v=1" defer></script>
   <script src="assets/nav-menu.js?v=1" defer></script>
 </body>

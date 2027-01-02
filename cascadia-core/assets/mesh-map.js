@@ -1,24 +1,26 @@
-// Draws the repeater map. If the data is not available, the "Coming Soon"
-// panel already on the page is left in place.
+// Draws the repeater map with data from our analyzer. If the data is not
+// available, the page points visitors to the analyzer instead.
 (async () => {
   const card = document.getElementById("mesh-map-card");
-  const soon = document.querySelector(".map-coming-soon");
-  if (!card || !window.L) return;
+  const wait = document.getElementById("mesh-map-wait");
+  const ANALYZER = "https://analyzer.evergreenmesh.com";
+  const unavailable = () => {
+    if (wait) wait.textContent = "The map could not load right now. Please try again in a few minutes, or open the live analyzer.";
+  };
+  if (!card || !window.L) return unavailable();
 
   let data;
   try {
     const res = await fetch("/api/repeaters");
-    if (!res.ok) return;
+    if (!res.ok) return unavailable();
     data = await res.json();
   } catch {
-    return;
+    return unavailable();
   }
-  if (!data.ready || !data.repeaters.length) return;
+  if (!data.ready || !data.repeaters.length) return unavailable();
 
-  if (soon) soon.remove();
+  if (wait) wait.remove();
   card.hidden = false;
-  document.getElementById("map-intro").textContent =
-    "See the MeshCore repeaters reported across the Pacific Northwest. Search by name or tap a dot for details.";
 
   const now = Date.now() / 1000;
   // Repeaters advertise every 47 hours by default. Four days allows for one
@@ -51,16 +53,15 @@
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 17,
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Repeaters: <a href="https://meshmapper.net">MeshMapper</a>',
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Repeaters: <a href="https://analyzer.evergreenmesh.com">Evergreen Mesh Analyzer</a>',
   }).addTo(map);
 
   const color = (name) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const style = (r) => {
-    const base = isRecent(r)
+    return isRecent(r)
       ? { radius: 6, weight: 1.5, opacity: 1, color: color("--bg"), fillColor: color("--accent"), fillOpacity: 0.95 }
       : { radius: 5, weight: 2, opacity: 1, color: color("--muted"), fillColor: color("--bg"), fillOpacity: 0.6 };
-    return r.backbone ? { ...base, radius: 8, weight: 3, color: "#f59e0b" } : base;
   };
 
   // A neighbor report from either side counts as a link between the two.
@@ -74,7 +75,6 @@
       }
     }
   });
-  document.getElementById("mesh-key-backbone").hidden = !data.repeaters.some((r) => r.backbone);
   document.getElementById("mesh-key-link").hidden = !links.some((l) => l.size);
 
   const miles = (km) => {
@@ -82,8 +82,6 @@
     const show = (v) => (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString());
     return `${show(mi)} mi (${show(km)} km)`;
   };
-  const feet = (m) => `${Math.round(m * 3.28084).toLocaleString()} ft (${Math.round(m).toLocaleString()} m)`;
-  const SOURCES = { solar: "Solar", battery: "Battery", mains: "Wall power", poe: "Power over Ethernet" };
 
   const make = (tag, className, content) => {
     // textContent only: names and details are typed by strangers.
@@ -127,7 +125,6 @@
     const r = data.repeaters[i];
     const box = make("div", "mesh-popup");
     box.append(make("strong", "", r.name), make("span", "mesh-heard", ago(r.heard)));
-    if (r.backbone) box.append(make("span", "mesh-tag", "Backbone repeater"));
 
     const rows = make("dl");
     const add = (label, value, copy) => {
@@ -138,25 +135,24 @@
     };
     const coords = `${r.lat}, ${r.lon}`;
     add("Coordinates", coords, coords);
-    if (r.range && r.range.typical !== undefined) add("Typical range", miles(r.range.typical));
-    if (r.range && r.range.far !== undefined) add("Long range", miles(r.range.far));
-    add("Hardware", r.hardware);
-    add("Antenna", r.antenna);
-    if (r.height !== undefined) add("Antenna height", `${feet(r.height)} above ground`);
-    if (r.elevation !== undefined) add("Elevation", `${feet(r.elevation)} above sea level`);
-    add("Transmit power", r.power);
-    add("Powered by", SOURCES[r.source] || r.source);
-    if (r.added) add("Added", new Date(r.added * 1000).toLocaleDateString([], { dateStyle: "medium" }));
-    add("ID", r.id);
+    if (r.regions) add("Regions forwarded", r.regions.join(", "));
+    if (r.added) add("First heard", new Date(r.added * 1000).toLocaleDateString([], { dateStyle: "medium" }));
     if (r.key) add("Public key", `${r.key.slice(0, 8)}…${r.key.slice(-6)}`, r.key);
     box.append(rows);
+    if (r.key) {
+      const more = make("a", "mesh-more", "See more in the analyzer");
+      more.href = `${ANALYZER}/#/nodes/${encodeURIComponent(r.key)}`;
+      more.target = "_blank";
+      more.rel = "noopener noreferrer";
+      box.append(more);
+    }
 
     const near = [...links[i]]
       .map(([j, n]) => ({ j, n, km: map.distance([r.lat, r.lon], [data.repeaters[j].lat, data.repeaters[j].lon]) / 1000 }))
       .sort((a, b) => a.km - b.km);
     box.append(make("h4", "", near.length ? `Neighbors (${near.length})` : "Neighbors"));
     if (!near.length) {
-      box.append(make("p", "", "No neighbor data has been shared for this repeater yet."));
+      box.append(make("p", "", "The analyzer has not confirmed any neighbors for this repeater yet."));
       return box;
     }
     const list = make("ul");
@@ -167,7 +163,7 @@
       btn.addEventListener("click", () => {
         select(j);
       });
-      const signal = n.snr === undefined ? "" : ` · SNR ${n.snr} dB`;
+      const signal = n.snr === undefined ? "" : ` · average SNR ${n.snr} dB`;
       li.append(btn, make("small", "", `${miles(km)}${signal}`));
       list.append(li);
     }
@@ -256,7 +252,7 @@
   // Quiet repeaters first, so recently heard ones are drawn on top.
   const dots = data.repeaters
     .map((r, i) => ({ r, i }))
-    .sort((a, b) => (a.r.backbone || 0) - (b.r.backbone || 0) || isRecent(a.r) - isRecent(b.r))
+    .sort((a, b) => isRecent(a.r) - isRecent(b.r))
     .map(({ r, i }) => {
       const dot = L.circleMarker([r.lat, r.lon], style(r))
         .on("click", (e) => {

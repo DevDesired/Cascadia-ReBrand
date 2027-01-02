@@ -121,3 +121,5 @@
   #mesh-map { height: 400px; }
   .mesh-map-search { max-width: none; margin-left: 0; flex-basis: 100%; }
 }
+.mesh-map-wait { margin-top: 1.5rem; }
+.mesh-popup .mesh-more { display: inline-block; padding: 0.3rem 0 0.6rem; font-weight: 600; color: var(--accent); }
