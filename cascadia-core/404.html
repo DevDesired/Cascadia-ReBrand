@@ -216,7 +216,13 @@
                 <li><a href="region-config.html">Region Config</a></li>
               </ul>
             </li>
-            <li><a href="map.html">Map &amp; Network</a></li>
+            <li class="nav-drop">
+              <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="map-menu">Map and LOS Tool <span class="nav-caret" aria-hidden="true"></span></button>
+              <ul class="nav-drop-menu" id="map-menu">
+                <li><a href="map.html">Live Analyzer</a></li>
+                <li><a href="los.html">LOS Tool</a></li>
+              </ul>
+            </li>
             <li><a href="flasher.html">Flasher</a></li>
           </ul>
         </nav>
@@ -324,6 +330,6 @@
     }
   </script>
   <script src="assets/node-count.js?v=1" defer></script>
-  <script src="assets/nav-menu.js?v=1" defer></script>
+  <script src="assets/nav-menu.js?v=2" defer></script>
 </body>
 </html>

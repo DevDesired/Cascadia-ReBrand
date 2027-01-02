@@ -42,7 +42,13 @@
                 <li><a href="region-config.html">Region Config</a></li>
               </ul>
             </li>
-            <li><a href="map.html">Map &amp; Network</a></li>
+            <li class="nav-drop">
+              <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="map-menu">Map and LOS Tool <span class="nav-caret" aria-hidden="true"></span></button>
+              <ul class="nav-drop-menu" id="map-menu">
+                <li><a href="map.html">Live Analyzer</a></li>
+                <li><a href="los.html">LOS Tool</a></li>
+              </ul>
+            </li>
             <li><a href="flasher.html">Flasher</a></li>
           </ul>
         </nav>
@@ -77,7 +83,7 @@
           <a class="btn btn-primary" href="getting-started.html">Get on the Mesh</a>
           <a class="btn btn-secondary" href="flasher.html">Web Flasher</a>
           <a class="btn btn-secondary" href="hardware.html">Browse Hardware</a>
-          <a class="btn btn-secondary" href="map.html">View Coverage Map</a>
+          <a class="btn btn-secondary" href="map.html">View Live Map</a>
           <a class="btn btn-secondary" href="https://discord.gg/PArja8BFaH" target="_blank" rel="noopener noreferrer">
             <img src="assets/discord.jpg" alt="Discord" class="btn-icon" />
             Join Our Discord
@@ -164,6 +170,6 @@
     }
   </script>
   <script src="assets/node-count.js?v=1" defer></script>
-  <script src="assets/nav-menu.js?v=1" defer></script>
+  <script src="assets/nav-menu.js?v=2" defer></script>
 </body>
 </html>
